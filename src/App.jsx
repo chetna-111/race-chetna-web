@@ -10,7 +10,9 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  Mail
+  MessageCircle,
+  CheckCircle2,
+  XCircle
 } from "lucide-react";
 
 export default function App() {
@@ -19,6 +21,7 @@ export default function App() {
   const [selectedModelId, setSelectedModelId] = useState(null);
   const [openPhase, setOpenPhase] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [formSubmitted, setFormSubmitted] = useState(false);
 
   const t = content[lang];
   const fontClass =
@@ -30,6 +33,7 @@ export default function App() {
     setPage(targetPage);
     setSelectedModelId(modelId);
     setMenuOpen(false);
+    setFormSubmitted(false);
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
@@ -45,19 +49,28 @@ export default function App() {
     <div
       className={`min-h-screen bg-[#FAFAF7] text-[#222826] flex flex-col pb-24 ${fontClass}`}
     >
-      {/* Top Strip: ONLY place with Section 8 / MCA Regn. */}
-      <div className="bg-[#1E4D3B] text-white text-center px-3 py-2 text-[11px] sm:text-xs font-medium tracking-wide">
-        {t.topStrip}
+      {/* Top Strip: 3 distinct lines with different sizes/colors */}
+      <div className="bg-[#1E4D3B] text-center px-3 py-2.5 leading-snug">
+        <div className="text-[15px] sm:text-base font-bold text-white tracking-wide">
+          {t.topStrip.line1}
+        </div>
+        <div className="text-[12px] text-[#D6DFD9] font-medium">
+          {t.topStrip.line2}
+        </div>
+        <div className="text-[11px] text-[#FAFAF7]/75 tracking-wider">
+          {t.topStrip.line3}
+        </div>
       </div>
 
-      {/* Header */}
+      {/* Header: Home icon circle on left (replaces NCD text) */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#D6DFD9] px-4 py-2.5 flex items-center justify-between">
         <button
           onClick={() => navigate("home")}
           className="flex items-center gap-2.5 text-left"
+          aria-label="Go to Home Page"
         >
-          <div className="w-9 h-9 rounded-full bg-[#1E4D3B] text-white flex items-center justify-center font-bold text-xs shrink-0">
-            NCD
+          <div className="w-9 h-9 rounded-full bg-[#1E4D3B] text-white flex items-center justify-center shrink-0 hover:opacity-90 transition">
+            <HomeIcon size={18} />
           </div>
           <div className="leading-tight">
             <div className="font-bold text-[15px] text-[#1E4D3B]">
@@ -101,21 +114,28 @@ export default function App() {
       {/* Dropdown Navigation */}
       {menuOpen && (
         <div className="bg-white border-b border-[#D6DFD9] px-4 py-3 flex flex-col gap-1 shadow-sm sticky top-[57px] z-30">
-          {["home", "models", "guide", "about", "contact", "terms", "disclaimer"].map(
-            (key) => (
-              <button
-                key={key}
-                onClick={() => navigate(key)}
-                className={`text-left px-3 py-2 rounded-xl text-[15px] transition ${
-                  page === key
-                    ? "bg-[#F0F4F1] text-[#1E4D3B] font-bold"
-                    : "text-[#222826] hover:bg-[#F0F4F1]/60"
-                }`}
-              >
-                {t.nav[key]}
-              </button>
-            )
-          )}
+          {[
+            "home",
+            "startGroup",
+            "models",
+            "guide",
+            "about",
+            "contact",
+            "terms",
+            "disclaimer"
+          ].map((key) => (
+            <button
+              key={key}
+              onClick={() => navigate(key)}
+              className={`text-left px-3 py-2 rounded-xl text-[15px] transition ${
+                page === key
+                  ? "bg-[#F0F4F1] text-[#1E4D3B] font-bold"
+                  : "text-[#222826] hover:bg-[#F0F4F1]/60"
+              }`}
+            >
+              {t.nav[key]}
+            </button>
+          ))}
         </div>
       )}
 
@@ -128,9 +148,12 @@ export default function App() {
               <div className="inline-block bg-[#F0F4F1] border border-[#D6DFD9] text-[#C86D3B] text-[11px] font-bold px-3 py-1 rounded-full mb-4 tracking-wide">
                 {t.home.badge}
               </div>
-              <h1 className="text-2xl sm:text-4xl font-bold text-[#1E4D3B] leading-tight mb-4">
-                {t.home.headline}
+              <h1 className="text-3xl sm:text-5xl font-extrabold text-[#1E4D3B] leading-tight mb-2">
+                {t.brandName}
               </h1>
+              <p className="text-lg sm:text-2xl font-semibold text-[#C86D3B] mb-4">
+                {t.home.headline}
+              </p>
               <p className="text-[15px] sm:text-base leading-[1.6] text-[#222826] max-w-2xl mx-auto mb-6">
                 {t.home.subtext}
               </p>
@@ -148,6 +171,22 @@ export default function App() {
                   {t.home.cta2}
                 </button>
               </div>
+            </section>
+
+            {/* Open Your Mohalla Group Box */}
+            <section
+              onClick={() => navigate("startGroup")}
+              className="bg-[#C86D3B]/10 border-2 border-[#C86D3B]/40 rounded-xl p-5 shadow-sm cursor-pointer hover:border-[#C86D3B] transition text-center"
+            >
+              <h2 className="text-lg sm:text-xl font-bold text-[#1E4D3B] mb-1.5">
+                {t.home.openGroupCard.title}
+              </h2>
+              <p className="text-[15px] leading-[1.6] text-[#222826] mb-3">
+                {t.home.openGroupCard.desc}
+              </p>
+              <span className="inline-block bg-[#C86D3B] text-white text-sm font-semibold px-5 py-2 rounded-xl">
+                {t.home.openGroupCard.btn}
+              </span>
             </section>
 
             {/* 3-Step Formula */}
@@ -174,22 +213,66 @@ export default function App() {
                 ))}
               </div>
             </section>
+          </div>
+        )}
 
-            {/* Start in Your Mohalla */}
-            <section className="bg-white border border-[#D6DFD9] rounded-xl p-5 shadow-sm text-center">
-              <h2 className="text-lg font-bold text-[#1E4D3B] mb-2">
-                {t.home.startTitle}
-              </h2>
-              <p className="text-[15px] leading-[1.6] text-[#222826] mb-4">
-                {t.home.startText}
+        {/* OPEN YOUR MOHALLA GROUP PAGE */}
+        {page === "startGroup" && (
+          <div className="pt-6 pb-8 space-y-6">
+            <div>
+              <div className="inline-block bg-[#F0F4F1] border border-[#D6DFD9] text-[#C86D3B] text-[11px] font-bold px-3 py-1 rounded-full mb-3">
+                {t.startGroupPage.badge}
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#1E4D3B] mb-1">
+                {t.startGroupPage.heading}
+              </h1>
+              <p className="text-[15px] leading-[1.6] text-[#222826]/80">
+                {t.startGroupPage.sub}
               </p>
-              <button
-                onClick={() => navigate("models")}
-                className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#C86D3B] hover:underline"
-              >
-                {t.nav.models} <ArrowRight size={16} />
-              </button>
-            </section>
+            </div>
+
+            <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 shadow-sm">
+              <h2 className="text-lg font-bold text-[#1E4D3B] mb-3 flex items-center gap-2">
+                <CheckCircle2 size={20} className="text-[#1E4D3B] shrink-0" />
+                {t.startGroupPage.whatToDo.title}
+              </h2>
+              <ul className="list-disc pl-5 space-y-2 text-[15px] leading-[1.6] text-[#222826]">
+                {t.startGroupPage.whatToDo.items.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-white border border-[#D6DFD9] rounded-xl p-5 shadow-sm">
+              <h2 className="text-lg font-bold text-[#1E4D3B] mb-3 flex items-center gap-2">
+                <ArrowRight size={20} className="text-[#C86D3B] shrink-0" />
+                {t.startGroupPage.howToDo.title}
+              </h2>
+              <ul className="list-disc pl-5 space-y-2 text-[15px] leading-[1.6] text-[#222826]">
+                {t.startGroupPage.howToDo.items.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-red-50/70 border border-red-200 rounded-xl p-5 shadow-sm">
+              <h2 className="text-lg font-bold text-red-900 mb-3 flex items-center gap-2">
+                <XCircle size={20} className="text-red-700 shrink-0" />
+                {t.startGroupPage.whatNotToDo.title}
+              </h2>
+              <ul className="list-disc pl-5 space-y-2 text-[15px] leading-[1.6] text-[#222826]">
+                {t.startGroupPage.whatNotToDo.items.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <button
+              onClick={() => navigate("guide")}
+              className="w-full sm:w-auto bg-[#1E4D3B] text-white font-semibold text-[15px] px-6 py-3 rounded-xl shadow-sm"
+            >
+              {t.startGroupPage.ctaGuide}
+            </button>
           </div>
         )}
 
@@ -242,12 +325,22 @@ export default function App() {
               <div className="text-[11px] font-bold text-[#C86D3B] mb-1">
                 {selectedModel.tagline}
               </div>
-              <h1 className="text-xl sm:text-2xl font-bold text-[#1E4D3B] mb-2">
+              <h1 className="text-xl sm:text-2xl font-bold text-[#1E4D3B] mb-3">
                 {selectedModel.title}
               </h1>
-              <p className="text-[13px] text-[#222826]/80 font-medium">
-                {selectedModel.atAGlance}
-              </p>
+              <div className="border-t border-[#D6DFD9] pt-3">
+                <div className="text-xs font-bold uppercase text-[#1E4D3B] mb-2">
+                  {t.modelsPage.atAGlanceTitle}
+                </div>
+                <ul className="list-disc pl-5 space-y-1 text-[14px] text-[#222826]">
+                  {selectedModel.atAGlance.map((item, i) => (
+                    <li key={i}>
+                      <strong className="text-[#1E4D3B]">{item.label}:</strong>{" "}
+                      {item.value}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             <div className="space-y-6">
@@ -267,7 +360,6 @@ export default function App() {
                 </div>
               ))}
 
-              {/* Photo Slots */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {selectedModel.photos.map((ph, i) => (
                   <div
@@ -307,7 +399,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* 3 Thumb Rules */}
             <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 shadow-sm space-y-4">
               <h3 className="text-lg font-bold text-[#1E4D3B]">
                 {t.guidePage.thumbTitle}
@@ -327,7 +418,6 @@ export default function App() {
               ))}
             </div>
 
-            {/* Tap-to-Expand Checklist */}
             <div className="space-y-3">
               <h3 className="text-lg font-bold text-[#1E4D3B]">
                 {t.guidePage.checklistTitle}
@@ -366,12 +456,12 @@ export default function App() {
           </div>
         )}
 
-        {/* ABOUT US */}
+        {/* ABOUT US (Clearly Race Chetna Foundation) */}
         {page === "about" && (
           <div className="pt-6 pb-8 space-y-6">
             <div>
-              <div className="inline-block bg-[#F0F4F1] border border-[#D6DFD9] text-[#C86D3B] text-[11px] font-bold px-3 py-1 rounded-full mb-3">
-                {t.aboutPage.badge}
+              <div className="text-xs font-bold uppercase tracking-wider text-[#C86D3B] mb-1">
+                {t.aboutPage.orgHeading}
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold text-[#1E4D3B] mb-4">
                 {t.aboutPage.headline}
@@ -405,16 +495,23 @@ export default function App() {
               ))}
             </div>
 
-            <div className="bg-white border border-[#D6DFD9] rounded-xl p-4 text-[14px] leading-[1.6] text-[#222826]">
-              <strong className="text-[#1E4D3B]">
-                {t.aboutPage.atAGlanceTitle}:
-              </strong>{" "}
-              {t.aboutPage.atAGlanceText}
+            <div className="bg-white border border-[#D6DFD9] rounded-xl p-5 shadow-sm">
+              <h2 className="text-base font-bold text-[#1E4D3B] mb-3">
+                {t.aboutPage.atAGlanceTitle}
+              </h2>
+              <ul className="list-disc pl-5 space-y-2 text-[15px] leading-[1.6] text-[#222826]">
+                {t.aboutPage.atAGlance.map((item, i) => (
+                  <li key={i}>
+                    <strong className="text-[#1E4D3B]">{item.label}:</strong>{" "}
+                    {item.value}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         )}
 
-        {/* CONTACT */}
+        {/* CONTACT US (Form + WhatsApp, NO public email) */}
         {page === "contact" && (
           <div className="pt-6 pb-8 space-y-5">
             <h1 className="text-2xl sm:text-3xl font-bold text-[#1E4D3B]">
@@ -423,37 +520,110 @@ export default function App() {
             <p className="text-[15px] sm:text-base leading-[1.6] text-[#222826]">
               {t.contactPage.text}
             </p>
-            <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 flex items-center gap-3">
-              <Mail className="text-[#C86D3B] shrink-0" size={20} />
-              <div className="text-[15px]">
-                <span className="font-semibold text-[#1E4D3B]">
-                  {t.contactPage.emailLabel}{" "}
-                </span>
-                <a
-                  href={`mailto:${t.contactPage.email}`}
-                  className="underline font-semibold text-[#222826]"
-                >
-                  {t.contactPage.email}
-                </a>
+
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
+              className="flex items-center gap-3 bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-4 shadow-sm hover:border-[#25D366] transition"
+            >
+              <div className="w-11 h-11 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                <MessageCircle size={24} />
               </div>
+              <div>
+                <div className="font-bold text-[15px] text-[#1E4D3B]">
+                  {t.contactPage.whatsappLabel}
+                </div>
+                <div className="text-xs text-[#222826]/70">
+                  {t.contactPage.whatsappSub}
+                </div>
+              </div>
+            </a>
+
+            <div className="bg-white border border-[#D6DFD9] rounded-xl p-5 shadow-sm">
+              {formSubmitted ? (
+                <div className="text-[15px] text-[#1E4D3B] font-semibold bg-[#F0F4F1] p-4 rounded-xl">
+                  {t.contactPage.form.successMsg}
+                </div>
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setFormSubmitted(true);
+                  }}
+                  className="space-y-4"
+                >
+                  <div>
+                    <label className="block text-sm font-semibold text-[#1E4D3B] mb-1">
+                      {t.contactPage.form.name}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder={t.contactPage.form.namePh}
+                      className="w-full border border-[#D6DFD9] rounded-xl px-3.5 py-2.5 text-[15px] focus:outline-none focus:border-[#1E4D3B]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-[#1E4D3B] mb-1">
+                      {t.contactPage.form.location}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder={t.contactPage.form.locationPh}
+                      className="w-full border border-[#D6DFD9] rounded-xl px-3.5 py-2.5 text-[15px] focus:outline-none focus:border-[#1E4D3B]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-[#1E4D3B] mb-1">
+                      {t.contactPage.form.contact}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder={t.contactPage.form.contactPh}
+                      className="w-full border border-[#D6DFD9] rounded-xl px-3.5 py-2.5 text-[15px] focus:outline-none focus:border-[#1E4D3B]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-[#1E4D3B] mb-1">
+                      {t.contactPage.form.message}
+                    </label>
+                    <textarea
+                      rows={4}
+                      required
+                      placeholder={t.contactPage.form.messagePh}
+                      className="w-full border border-[#D6DFD9] rounded-xl px-3.5 py-2.5 text-[15px] focus:outline-none focus:border-[#1E4D3B]"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full bg-[#1E4D3B] text-white font-semibold text-[15px] py-3 rounded-xl shadow-sm hover:opacity-95 transition"
+                  >
+                    {t.contactPage.form.submit}
+                  </button>
+                </form>
+              )}
             </div>
           </div>
         )}
 
-        {/* TERMS & CONDITIONS */}
+        {/* TERMS & CONDITIONS (Bold sub-headings) */}
         {page === "terms" && (
           <div className="pt-6 pb-8 space-y-4">
             <h1 className="text-2xl sm:text-3xl font-bold text-[#1E4D3B]">
               {t.termsPage.heading}
             </h1>
             <div className="bg-white border border-[#D6DFD9] rounded-xl p-5 space-y-4 shadow-sm">
-              {t.termsPage.paragraphs.map((p, i) => (
-                <p
-                  key={i}
-                  className="text-[15px] sm:text-base leading-[1.6] text-[#222826]"
-                >
-                  {p}
-                </p>
+              {t.termsPage.items.map((item, i) => (
+                <div key={i}>
+                  <h2 className="font-bold text-[16px] text-[#1E4D3B] mb-1">
+                    {item.title}
+                  </h2>
+                  <p className="text-[15px] sm:text-base leading-[1.6] text-[#222826]">
+                    {item.text}
+                  </p>
+                </div>
               ))}
             </div>
           </div>
