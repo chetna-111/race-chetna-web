@@ -80,7 +80,7 @@ export default function App() {
   return (
     <div className={`min-h-screen bg-[#FAFAF7] text-[#222826] ${fontClass} flex flex-col`}>
       {/* 3-Line Identity Top Strip (Race Chetna Foundation ONLY) */}
-      <div className="bg-[#1E4D3B] text-center py-2.5 px-4 border-b border-[#D6DFD9]/25">
+      <div className="bg-[#1E4D3B] text-center py-2.5 px-4 border-b-2 border-[#C86D3B]">
         <div className="text-lg sm:text-xl font-bold text-white leading-tight tracking-wide">
           {t.topStrip.line1}
         </div>
@@ -100,7 +100,7 @@ export default function App() {
             <button
               onClick={() => navigate("home")}
               aria-label="Home"
-              className="w-10 h-10 rounded-full bg-[#1E4D3B] text-white flex items-center justify-center shrink-0 shadow-sm hover:bg-[#173d2f] transition cursor-pointer"
+              className="w-10 h-10 rounded-full bg-[#C86D3B] text-white flex items-center justify-center shrink-0 shadow-sm hover:bg-[#b55f30] transition cursor-pointer"
             >
               <HomeIcon className="w-5 h-5" />
             </button>
@@ -108,7 +108,7 @@ export default function App() {
               <div className="font-bold text-[#1E4D3B] text-sm sm:text-base leading-tight truncate">
                 {t.brand.name}
               </div>
-              <div className="text-[11px] font-medium text-[#C86D3B] leading-tight">
+              <div className="text-[11px] font-semibold text-[#C86D3B] leading-tight">
                 {t.brand.sub}
               </div>
             </div>
@@ -118,14 +118,14 @@ export default function App() {
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setLang(lang === "en" ? "hi" : "en")}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#D6DFD9] bg-[#F0F4F1] text-[#1E4D3B] hover:border-[#1E4D3B] transition cursor-pointer"
+              className="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#C86D3B]/40 bg-[#F0F4F1] text-[#C86D3B] hover:bg-[#C86D3B] hover:text-white transition cursor-pointer"
             >
               {lang === "en" ? "हिन्दी" : "EN"}
             </button>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle Menu"
-              className="w-10 h-10 rounded-xl border border-[#D6DFD9] bg-white text-[#1E4D3B] flex items-center justify-center hover:bg-[#F0F4F1] transition cursor-pointer"
+              className="w-10 h-10 rounded-xl border border-[#D6DFD9] bg-white text-[#1E4D3B] flex items-center justify-center hover:border-[#C86D3B] hover:text-[#C86D3B] transition cursor-pointer"
             >
               {menuOpen ? <CloseIcon className="w-5 h-5" /> : <MenuIcon className="w-5 h-5" />}
             </button>
@@ -155,7 +155,7 @@ export default function App() {
                     page === item.id
                       ? "bg-[#1E4D3B] text-white"
                       : item.highlight
-                      ? "bg-[#F0F4F1] text-[#C86D3B] border border-[#C86D3B]/30 font-semibold hover:bg-[#C86D3B] hover:text-white"
+                      ? "bg-[#C86D3B]/10 text-[#C86D3B] border border-[#C86D3B]/40 font-semibold hover:bg-[#C86D3B] hover:text-white"
                       : "text-[#222826] hover:bg-[#F0F4F1]"
                   }`}
                 >
@@ -174,7 +174,7 @@ export default function App() {
           <div className="space-y-8">
             {/* Hero Section */}
             <section className="text-center sm:text-left pt-2">
-              <div className="inline-block px-3 py-1 rounded-full bg-[#F0F4F1] border border-[#D6DFD9] text-[#C86D3B] text-[11px] font-bold tracking-wider uppercase mb-3">
+              <div className="inline-block px-3.5 py-1 rounded-full bg-[#C86D3B]/12 border border-[#C86D3B]/35 text-[#C86D3B] text-[11px] font-bold tracking-wider uppercase mb-3">
                 {t.brand.tagline}
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E4D3B] tracking-tight">
@@ -194,11 +194,11 @@ export default function App() {
             {/* 1. NEW BOX: Know More About NCD */}
             <button
               onClick={() => navigate("ncdShg")}
-              className="w-full text-left bg-[#F0F4F1] hover:bg-[#e6ede8] border border-[#D6DFD9] rounded-xl p-5 sm:p-6 shadow-sm transition group cursor-pointer"
+              className="w-full text-left bg-[#F0F4F1] hover:bg-[#e6ede8] border border-[#D6DFD9] border-l-4 border-l-[#C86D3B] rounded-xl p-5 sm:p-6 shadow-sm transition group cursor-pointer"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#1E4D3B] text-white text-[11px] font-semibold mb-2">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#C86D3B] text-white text-[11px] font-semibold mb-2">
                     {t.home.knowMoreBox.badge}
                   </span>
                   <h2 className="text-xl font-bold text-[#1E4D3B]">
@@ -208,7 +208,7 @@ export default function App() {
                     {t.home.knowMoreBox.subtitle}
                   </p>
                 </div>
-                <span className="w-9 h-9 rounded-full bg-white border border-[#D6DFD9] text-[#1E4D3B] flex items-center justify-center shrink-0 mt-1 group-hover:translate-x-1 transition">
+                <span className="w-9 h-9 rounded-full bg-[#C86D3B] text-white flex items-center justify-center shrink-0 mt-1 group-hover:translate-x-1 transition shadow-sm">
                   <ArrowRightIcon />
                 </span>
               </div>
@@ -223,7 +223,7 @@ export default function App() {
                 {t.home.formulaSteps.map((s) => (
                   <div
                     key={s.step}
-                    className="bg-white border border-[#D6DFD9] rounded-xl p-5 shadow-sm"
+                    className="bg-white border border-[#D6DFD9] border-t-4 border-t-[#C86D3B] rounded-xl p-5 shadow-sm"
                   >
                     <div className="text-2xl font-extrabold text-[#C86D3B] mb-2">
                       {s.step}
@@ -242,7 +242,7 @@ export default function App() {
             {/* 3. Start Your Mohalla Group Box */}
             <button
               onClick={() => navigate("startGroup")}
-              className="w-full text-left bg-[#1E4D3B] hover:bg-[#173d2f] text-white rounded-xl p-6 shadow-md transition group cursor-pointer"
+              className="w-full text-left bg-[#1E4D3B] hover:bg-[#173d2f] text-white rounded-xl p-6 shadow-md border-b-4 border-b-[#C86D3B] transition group cursor-pointer"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -256,7 +256,7 @@ export default function App() {
                     {t.home.startGroupBox.subtitle}
                   </p>
                 </div>
-                <span className="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0 mt-1 group-hover:translate-x-1 transition">
+                <span className="w-10 h-10 rounded-full bg-[#C86D3B] text-white flex items-center justify-center shrink-0 mt-1 group-hover:translate-x-1 transition shadow-sm">
                   <ArrowRightIcon />
                 </span>
               </div>
@@ -273,7 +273,7 @@ export default function App() {
               </button>
               <button
                 onClick={() => navigate("ncdShg")}
-                className="w-full px-5 py-3.5 rounded-xl bg-[#F0F4F1] hover:bg-[#e6ede8] text-[#1E4D3B] border border-[#1E4D3B]/30 font-semibold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full px-5 py-3.5 rounded-xl bg-[#F0F4F1] hover:bg-[#e6ede8] text-[#1E4D3B] border-2 border-[#C86D3B]/40 font-semibold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 {t.home.bottomButtons.shgGuide}
                 <ArrowRightIcon />
@@ -285,7 +285,7 @@ export default function App() {
         {/* ================= NCD SHG PAGE ================= */}
         {page === "ncdShg" && (
           <div className="space-y-6">
-            <div className="inline-block px-3 py-1 rounded-full bg-[#F0F4F1] border border-[#D6DFD9] text-[#C86D3B] text-[11px] font-bold tracking-wider uppercase">
+            <div className="inline-block px-3 py-1 rounded-full bg-[#C86D3B]/12 border border-[#C86D3B]/35 text-[#C86D3B] text-[11px] font-bold tracking-wider uppercase">
               {t.ncdShgPage.tagline}
             </div>
             <div>
@@ -301,14 +301,14 @@ export default function App() {
               {t.ncdShgPage.principles.map((p) => (
                 <span
                   key={p}
-                  className="px-3 py-1 rounded-full bg-[#F0F4F1] border border-[#D6DFD9] text-[#1E4D3B] text-xs font-semibold"
+                  className="px-3 py-1 rounded-full bg-[#F0F4F1] border border-[#C86D3B]/35 text-[#1E4D3B] text-xs font-semibold"
                 >
                   {p}
                 </span>
               ))}
             </div>
 
-            <div className="bg-white border border-[#D6DFD9] rounded-xl p-6 shadow-sm space-y-4">
+            <div className="bg-white border border-[#D6DFD9] border-l-4 border-l-[#C86D3B] rounded-xl p-6 shadow-sm space-y-4">
               {t.ncdShgPage.paragraphs.map((para, idx) => (
                 <p key={idx} className="text-[15.5px] leading-[1.7] text-[#222826]">
                   {para}
@@ -319,14 +319,14 @@ export default function App() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <button
                 onClick={() => navigate("ledger")}
-                className="px-5 py-3.5 rounded-xl bg-[#C86D3B] hover:bg-[#b55f30] text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+                className="px-5 py-3.5 rounded-xl bg-[#C86D3B] hover:bg-[#b55f30] text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-sm"
               >
                 {t.ncdShgPage.ctaLedger}
                 <ArrowRightIcon />
               </button>
               <button
                 onClick={() => navigate("startGroup")}
-                className="px-5 py-3.5 rounded-xl bg-[#1E4D3B] hover:bg-[#173d2f] text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+                className="px-5 py-3.5 rounded-xl bg-[#1E4D3B] hover:bg-[#173d2f] text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-sm"
               >
                 {t.ncdShgPage.ctaStart}
                 <ArrowRightIcon />
@@ -347,7 +347,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 italic text-[#1E4D3B] text-[15.5px] leading-[1.6]">
+            <div className="bg-[#C86D3B]/10 border border-[#C86D3B]/35 border-l-4 border-l-[#C86D3B] rounded-xl p-5 italic text-[#1E4D3B] font-medium text-[15.5px] leading-[1.6]">
               {t.ledgerPage.intro}
             </div>
 
@@ -360,7 +360,7 @@ export default function App() {
             </div>
 
             <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-6 shadow-sm">
-              <h2 className="text-lg font-bold text-[#1E4D3B] mb-3">
+              <h2 className="text-lg font-bold text-[#C86D3B] mb-3">
                 {t.ledgerPage.examplesTitle}
               </h2>
               <ul className="space-y-2.5 list-disc pl-5 text-[15px] leading-[1.6] text-[#222826]">
@@ -384,7 +384,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 shadow-sm">
+            <div className="bg-[#F0F4F1] border border-[#D6DFD9] border-l-4 border-l-[#1E4D3B] rounded-xl p-5 shadow-sm">
               <h2 className="text-lg font-bold text-[#1E4D3B] mb-3">
                 {t.startGroupPage.whatToDoTitle}
               </h2>
@@ -395,8 +395,8 @@ export default function App() {
               </ul>
             </div>
 
-            <div className="bg-white border border-[#D6DFD9] rounded-xl p-5 shadow-sm">
-              <h2 className="text-lg font-bold text-[#1E4D3B] mb-3">
+            <div className="bg-white border border-[#D6DFD9] border-l-4 border-l-[#C86D3B] rounded-xl p-5 shadow-sm">
+              <h2 className="text-lg font-bold text-[#C86D3B] mb-3">
                 {t.startGroupPage.howToDoTitle}
               </h2>
               <ul className="space-y-2 list-disc pl-5 text-[15px] leading-[1.6]">
@@ -406,7 +406,7 @@ export default function App() {
               </ul>
             </div>
 
-            <div className="bg-white border border-[#C86D3B]/40 rounded-xl p-5 shadow-sm">
+            <div className="bg-white border border-[#C86D3B]/45 rounded-xl p-5 shadow-sm">
               <h2 className="text-lg font-bold text-[#C86D3B] mb-3">
                 {t.startGroupPage.whatNotToDoTitle}
               </h2>
@@ -420,21 +420,21 @@ export default function App() {
             {/* Dedicated Box linking to the separate SHG Practical Checklist page */}
             <button
               onClick={() => navigate("checklist")}
-              className="w-full text-left bg-[#1E4D3B] hover:bg-[#173d2f] text-white rounded-xl p-6 shadow-md transition group cursor-pointer"
+              className="w-full text-left bg-[#C86D3B] hover:bg-[#b55f30] text-white rounded-xl p-6 shadow-md transition group cursor-pointer"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#C86D3B] text-white text-[11px] font-semibold mb-2">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#1E4D3B] text-white text-[11px] font-semibold mb-2">
                     {t.startGroupPage.checklistBox.badge}
                   </span>
                   <h2 className="text-xl font-bold">
                     {t.startGroupPage.checklistBox.title}
                   </h2>
-                  <p className="text-[15px] leading-[1.6] text-[#D6DFD9] mt-1">
+                  <p className="text-[15px] leading-[1.6] text-white/90 mt-1">
                     {t.startGroupPage.checklistBox.subtitle}
                   </p>
                 </div>
-                <span className="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0 mt-1 group-hover:translate-x-1 transition">
+                <span className="w-9 h-9 rounded-full bg-white/20 text-white flex items-center justify-center shrink-0 mt-1 group-hover:translate-x-1 transition">
                   <ArrowRightIcon />
                 </span>
               </div>
@@ -460,7 +460,9 @@ export default function App() {
                 return (
                   <div
                     key={phase.id}
-                    className="bg-white border border-[#D6DFD9] rounded-xl overflow-hidden shadow-sm"
+                    className={`bg-white border rounded-xl overflow-hidden shadow-sm transition ${
+                      isOpen ? "border-[#C86D3B]" : "border-[#D6DFD9]"
+                    }`}
                   >
                     <button
                       onClick={() => setOpenPhase(isOpen ? null : phase.id)}
@@ -469,7 +471,7 @@ export default function App() {
                       <span className="font-bold text-[#1E4D3B] text-base">
                         {phase.title}
                       </span>
-                      <span className="text-[#C86D3B] font-bold text-lg">
+                      <span className="w-7 h-7 rounded-full bg-[#C86D3B] text-white flex items-center justify-center font-bold text-base shrink-0">
                         {isOpen ? "−" : "+"}
                       </span>
                     </button>
@@ -506,7 +508,7 @@ export default function App() {
                 <button
                   key={model.id}
                   onClick={() => setSelectedModelId(model.id)}
-                  className="text-left bg-[#F0F4F1] hover:bg-[#e6ede8] border border-[#D6DFD9] rounded-xl p-5 shadow-sm transition flex flex-col justify-between cursor-pointer"
+                  className="text-left bg-[#F0F4F1] hover:bg-[#e6ede8] border border-[#D6DFD9] border-t-4 border-t-[#C86D3B] rounded-xl p-5 shadow-sm transition flex flex-col justify-between cursor-pointer"
                 >
                   <div>
                     <h2 className="text-xl font-bold text-[#1E4D3B]">
@@ -516,7 +518,7 @@ export default function App() {
                       {model.shortDesc}
                     </p>
                   </div>
-                  <div className="mt-4 text-sm font-semibold text-[#C86D3B] flex items-center gap-1.5">
+                  <div className="mt-4 text-sm font-bold text-[#C86D3B] flex items-center gap-1.5">
                     {lang === "en" ? "Read full story" : "पूरी कहानी पढ़ें"}
                     <ArrowRightIcon />
                   </div>
@@ -531,7 +533,7 @@ export default function App() {
           <div className="space-y-6">
             <button
               onClick={() => setSelectedModelId(null)}
-              className="text-sm font-semibold text-[#1E4D3B] hover:underline cursor-pointer"
+              className="text-sm font-semibold text-[#C86D3B] hover:underline cursor-pointer"
             >
               ← {t.modelsPage.title}
             </button>
@@ -549,7 +551,7 @@ export default function App() {
             </div>
 
             {/* At a Glance bullets */}
-            <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 shadow-sm">
+            <div className="bg-[#F0F4F1] border border-[#D6DFD9] border-l-4 border-l-[#C86D3B] rounded-xl p-5 shadow-sm">
               <h2 className="text-lg font-bold text-[#1E4D3B] mb-2.5">
                 {t.modelsPage.atAGlanceLabel}
               </h2>
@@ -562,7 +564,7 @@ export default function App() {
 
             {/* Three Unspoken Rules — ONLY inside The Commandos chapter */}
             {selectedModel.id === "commandos" && selectedModel.unspokenRules && (
-              <div className="bg-white border border-[#1E4D3B]/30 rounded-xl p-6 shadow-sm space-y-4">
+              <div className="bg-white border border-[#C86D3B]/45 rounded-xl p-6 shadow-sm space-y-4">
                 <h2 className="text-xl font-bold text-[#1E4D3B]">
                   {selectedModel.unspokenRulesTitle}
                 </h2>
@@ -570,7 +572,7 @@ export default function App() {
                   {selectedModel.unspokenRules.map((rule, i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-xl bg-[#F0F4F1] border border-[#D6DFD9]"
+                      className="p-4 rounded-xl bg-[#F0F4F1] border-l-4 border-l-[#C86D3B]"
                     >
                       <h3 className="font-bold text-[#C86D3B] text-[15px]">
                         {rule.heading}
@@ -589,9 +591,9 @@ export default function App() {
               {selectedModel.photos.map((caption, idx) => (
                 <div
                   key={idx}
-                  className="bg-[#F0F4F1] border border-dashed border-[#1E4D3B]/40 rounded-xl p-6 text-center"
+                  className="bg-[#F0F4F1] border border-dashed border-[#C86D3B]/50 rounded-xl p-6 text-center"
                 >
-                  <div className="text-xs font-semibold uppercase tracking-wide text-[#C86D3B]">
+                  <div className="text-xs font-bold uppercase tracking-wide text-[#C86D3B]">
                     {t.modelsPage.photoSlotLabel} {idx + 1}
                   </div>
                   <div className="text-sm font-medium text-[#1E4D3B] mt-1">
@@ -610,16 +612,16 @@ export default function App() {
               <h1 className="text-3xl font-extrabold text-[#1E4D3B]">
                 {t.aboutPage.title}
               </h1>
-              <p className="text-sm font-medium text-[#C86D3B] mt-1">
+              <p className="text-sm font-semibold text-[#C86D3B] mt-1">
                 {t.aboutPage.subtitle}
               </p>
             </div>
 
-            <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 shadow-sm">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#1E4D3B]">
+            <div className="bg-[#F0F4F1] border border-[#D6DFD9] border-l-4 border-l-[#C86D3B] rounded-xl p-5 shadow-sm">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#C86D3B]">
                 {t.aboutPage.directorsLabel}
               </div>
-              <div className="text-lg font-bold text-[#222826] mt-1">
+              <div className="text-lg font-bold text-[#1E4D3B] mt-1">
                 {t.aboutPage.directors}
               </div>
             </div>
@@ -669,7 +671,7 @@ export default function App() {
             </div>
 
             {formSubmitted ? (
-              <div className="bg-[#F0F4F1] border border-[#1E4D3B]/30 rounded-xl p-6 text-[#1E4D3B] font-medium">
+              <div className="bg-[#F0F4F1] border border-[#C86D3B]/40 rounded-xl p-6 text-[#1E4D3B] font-medium">
                 {t.contactPage.form.successMsg}
               </div>
             ) : (
@@ -686,7 +688,7 @@ export default function App() {
                     type="text"
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D6DFD9] bg-[#FAFAF7] focus:outline-none focus:border-[#1E4D3B]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D6DFD9] bg-[#FAFAF7] focus:outline-none focus:border-[#C86D3B]"
                   />
                 </div>
                 <div>
@@ -698,7 +700,7 @@ export default function App() {
                     type="text"
                     value={formState.location}
                     onChange={(e) => setFormState({ ...formState, location: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D6DFD9] bg-[#FAFAF7] focus:outline-none focus:border-[#1E4D3B]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D6DFD9] bg-[#FAFAF7] focus:outline-none focus:border-[#C86D3B]"
                   />
                 </div>
                 <div>
@@ -710,7 +712,7 @@ export default function App() {
                     type="text"
                     value={formState.contact}
                     onChange={(e) => setFormState({ ...formState, contact: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D6DFD9] bg-[#FAFAF7] focus:outline-none focus:border-[#1E4D3B]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D6DFD9] bg-[#FAFAF7] focus:outline-none focus:border-[#C86D3B]"
                   />
                 </div>
                 <div>
@@ -723,12 +725,12 @@ export default function App() {
                     placeholder={t.contactPage.form.placeholderStart}
                     value={formState.startWith}
                     onChange={(e) => setFormState({ ...formState, startWith: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D6DFD9] bg-[#FAFAF7] focus:outline-none focus:border-[#1E4D3B]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D6DFD9] bg-[#FAFAF7] focus:outline-none focus:border-[#C86D3B]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl bg-[#1E4D3B] hover:bg-[#173d2f] text-white font-semibold transition cursor-pointer"
+                  className="w-full py-3 rounded-xl bg-[#C86D3B] hover:bg-[#b55f30] text-white font-semibold transition cursor-pointer shadow-sm"
                 >
                   {t.contactPage.form.submit}
                 </button>
@@ -779,7 +781,7 @@ export default function App() {
             <h1 className="text-3xl font-extrabold text-[#1E4D3B]">
               {t.disclaimerPage.title}
             </h1>
-            <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-6 shadow-sm">
+            <div className="bg-[#F0F4F1] border border-[#C86D3B]/35 border-l-4 border-l-[#C86D3B] rounded-xl p-6 shadow-sm">
               <ul className="space-y-3 list-disc pl-5 text-[15.5px] leading-[1.65] text-[#222826]">
                 {t.disclaimerPage.points.map((pt, i) => (
                   <li key={i}>{pt}</li>
@@ -791,7 +793,7 @@ export default function App() {
       </main>
 
       {/* Clean 1-Line Footer */}
-      <footer className="bg-[#1E4D3B] text-[#D6DFD9] text-xs text-center py-3 px-4 mb-16">
+      <footer className="bg-[#1E4D3B] text-[#D6DFD9] text-xs text-center py-3 px-4 mb-16 border-t-2 border-[#C86D3B]">
         {t.footer}
       </footer>
 
@@ -808,7 +810,7 @@ export default function App() {
             onClick={() => navigate(item.id)}
             className={`py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold transition truncate cursor-pointer ${
               page === item.id
-                ? "bg-[#1E4D3B] text-white"
+                ? "bg-[#C86D3B] text-white shadow-sm"
                 : "text-[#222826] hover:bg-[#F0F4F1]"
             }`}
           >
