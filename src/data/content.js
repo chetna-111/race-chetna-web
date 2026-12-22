@@ -1,533 +1,244 @@
 export const content = {
   en: {
-    brand: {
+    topStrip: {
+      welcome: "Welcome to:",
       name: "Race Chetna Foundation",
-      sub: "Nagrik Chetna Dal",
-      tagline: "A Section 8 Civic Initiative",
-      trustStrip: "No Politics • No Hierarchy • No Advance Funds • 100% Transparent",
+      type: "(A Section 8 Social & Civic Initiative)",
+      reg: "(Regn. No. 472700, MCA)"
     },
     nav: {
-      home: "Home",
-      about: "About Us",
-      models: "Working Models",
-      guide: "SHG Guide & Rules",
-      contact: "Contact Us",
-      startCta: "Start in Your Mohalla →",
+      brand: "Race Chetna Foundation",
+      sub: "Section 8 Social & Civic Initiative",
+      links: {
+        home: "Home",
+        initiatives: "Initiatives",
+        ledger: "Help Ledger",
+        pipeline: "Pipeline",
+        about: "About RCF"
+      }
+    },
+    hero: {
+      badge: "PEOPLE-LED. PRACTICAL. TRANSPARENT.",
+      title: "Building stronger communities through practical, people-led action.",
+      sub: "Race Chetna Foundation (Regn. No. 472700, MCA)",
+      desc: "Race Chetna Foundation designs, documents, and shares simple, real-world social and civic initiatives so ordinary citizens across India can take practical action in their own neighbourhoods. From our self-help group model (Nagrik Chetna Dal) and education drives to upcoming volunteer-based platforms like Chetna 'Saathi', we focus on replicable models that create real impact on the ground.",
+      cta1: "Explore Initiatives",
+      cta2: "Start in Your Mohalla"
+    },
+    initiatives: {
+      heading: "Our Initiatives",
+      sub: "Practical, ground-tested models created and documented by Race Chetna Foundation so any community in India can replicate them.",
+      items: [
+        {
+          id: "ncd",
+          badge: "NON-POLITICAL • ZERO HIERARCHY • SELF-FUNDED • 100% TRANSPARENT",
+          title: "Nagrik Chetna Dal (Neighbourhood SHG Model)",
+          desc: "Built through our pilot group 'The Commandos' of around 40 households in New Delhi. Together, neighbours cleared debris and abandoned vehicles, reclaimed local parks, restored a centuries-old well, planted trees, and celebrated Republic Day and Independence Day together—all without politics, hierarchy, or advance funds.",
+          btn: "Read the Full Story & Rules"
+        },
+        {
+          id: "edu",
+          badge: "DIRECT TO SCHOOL • VERIFIED",
+          title: "Education Support",
+          desc: "A simple circle of 5–7 friends came together to sponsor the school fees of two young sisters for four years. Every rupee went directly to the school, verified quietly through local teachers—proving that small, honest circles can protect a child's future without heavy paperwork.",
+          btn: ""
+        },
+        {
+          id: "blood",
+          badge: "PARTNERSHIP • PUBLIC HEALTH",
+          title: "Community Blood Donation Drives",
+          desc: "Organized in partnership with the Indian Red Cross Society using nothing more than simple stickers and WhatsApp messages. Neighbours turned up with warmth and unity, collecting 118 units of blood in a single camp.",
+          btn: ""
+        },
+        {
+          id: "tree",
+          badge: "YOUTH & NATURE",
+          title: "Tree Awareness Campaign",
+          desc: "Local children led awareness walks through the neighbourhood carrying handmade placards to encourage tree conservation and everyday care for nature—turning young residents into proud voices for their own locality.",
+          btn: ""
+        }
+      ]
+    },
+    shgStory: {
+      heading: "Start a Nagrik Chetna Dal in Your Mohalla",
+      ruleStrip: "No Politics • No Hierarchy • No Advance Funds • Self-Reliant • 100% Transparent",
+      storyTitle: "Why Most Neighbourhood Groups Fade Away — And How Yours Doesn't Have To",
+      paragraphs: [
+        "Across Bharat, almost every street and colony has a handful of good people who genuinely want to fix their surroundings. Someone talks about the broken park wall, someone points out the piles of debris, and a WhatsApp group is quietly born with high hopes. Yet within a few weeks, that energy disappears. It rarely ends because people stopped caring. It ends because of an unspoken rule that quietly poisons the group: the expectation that every household must give the same amount of money and the exact same number of hours. When one neighbour cannot spare ₹500 that month, or another is tied up with family on a Sunday morning, awkwardness creeps in. Soon, frustration turns into arguments, and the group dissolves—leaving the locality right back where it started.",
+        "We saw this happen too often, and we knew there had to be a gentler, smarter way. That is how the Non-Money Help Ledger came to life inside The Commandos, our pilot Nagrik Chetna Dal group of around 40 households in New Delhi. The idea was simple: money is only one way to help, and never the main measure of a neighbour's worth. When we started clearing long-standing debris, reclaiming our local park, and restoring an old well, we stopped counting only rupees. We began counting everything that actually got the work done.",
+        "If one neighbour lent two ladders and a few paintbrushes, that mattered just as much as cash. If another brought drinking water and tea for the people working in the sun, that was written down with the same respect. Someone spent two hours supervising a worker; someone else drafted a simple notice on their phone, took before-and-after photos, or made one timely phone call to clear out an abandoned vehicle. When a task truly needed materials like paint or cement, a few neighbours voluntarily pooled the exact amount required, shared the bill in the group, and closed the balance at zero—no advance collections, no awkward chasing, and no hierarchy.",
+        "One simple principle kept everyone together through it all: give what you comfortably can, and take what they comfortably can. Nobody was shamed for giving less money, and nobody was forced to show up every weekend. Every small contribution—whether it was a broom, an hour of time, a useful contact, or ₹500—found its place in a simple shared notebook and a three-line thank-you message in the group after each task. When people feel respected instead of pressured, they do not walk away; they show up again and again.",
+        "This is a rare, real opportunity for every locality in Bharat. You do not need to wait for politicians, government grants, or a perfect committee to restore and renovate the place you call home. You only need a few honest neighbours, one small task to begin with, and the courage to count every kind of help equally."
+      ],
+      rulesTitle: "The Three Unspoken Rules That Held The Commandos Together",
+      rules: [
+        {
+          quote: "\"Hukumchand aur Raichand nahi, sirf Karamchand bano.\"",
+          text: "Don't be the one who orders others around, and don't be the one who only gives advice—be the one who actually gets the work done. In our group, leadership belonged to whoever picked up the broom, made the call, or showed up on time."
+        },
+        {
+          quote: "\"Tan se de ya dhan se de... par jo bhi ho, man se de.\"",
+          text: "Whether you give your time and effort, or you contribute financially, give it wholeheartedly. Nobody cared whether a neighbour brought cash, lent a ladder, poured drinking water in the sun, or spent two hours fixing a corner—what mattered was honest intent, with zero resentment and zero score-keeping."
+        },
+        {
+          quote: "Keep politicians and politics away from the group—and use your unity as a pressure group.",
+          text: "The moment a group aligns with a party or local leader, neighbours divide into camps. By staying strictly non-political and united around visible, everyday civic issues, the group carried real weight with local authorities and civic agencies—and that worked wonders."
+        }
+      ],
+      exampleTitle: "A Real-Life Example of a Non-Money Help Ledger Entry",
+      exampleText: "Task: Repainting the Park Corner Wall (Sunday morning). Ramesh ji arranged two ladders and paintbrushes. Suresh ji and the kids cleared debris and helped paint for two hours. Sunita ji brought drinking water and tea for everyone working in the sun. Three neighbours pooled ₹1,200 for paint and thinner, shared the bill in the WhatsApp group, and closed the balance at ₹0."
+    },
+    pipeline: {
+      heading: "In the Pipeline",
+      sub: "New volunteer-driven initiatives currently being shaped by Race Chetna Foundation.",
+      items: [
+        {
+          badge: "100% VOLUNTEER-BASED • SENIOR SUPPORT",
+          title: "Chetna 'Saathi' App",
+          status: "Coming Soon",
+          desc: "A hyperlocal digital platform designed to connect senior citizens with nearby vetted volunteers for everyday assistance—as and when required."
+        },
+        {
+          badge: "IN PROGRESS",
+          title: "More Community Playbooks",
+          status: "Upcoming",
+          desc: "Expanding our library of simple, step-by-step civic and social guides tailored for everyday Indian neighbourhoods."
+        }
+      ]
+    },
+    about: {
+      heading: "About Race Chetna Foundation",
+      text: "Race Chetna Foundation is a registered Section 8 Social & Civic Initiative (Regn. No. 472700, MCA). Our purpose is to document what genuinely works on the ground, share it openly without jargon, and encourage citizens across Bharat to build practical, dignified solutions for their own communities."
+    },
+    footer: {
+      ngo: "Race Chetna Foundation — A Section 8 Social & Civic Initiative (Regn. No. 472700, MCA)",
+      note: "Nagrik Chetna Dal is a self-help group initiative under Race Chetna Foundation. Its core principles (Non-political • Zero Hierarchy • No Advance Funds • Self-funded • 100% Transparent) apply specifically to Nagrik Chetna Dal groups."
     },
     bottomNav: {
       explore: "Explore",
-      start: "Start",
-      help: "Help",
-    },
-    hero: {
-      badge: "NON-POLITICAL. LOCAL. TOGETHER. SELF-RELIANT.",
-      subTag: "A Section 8 Initiative by Race Chetna Foundation",
-      title: "Your neighbourhood, your responsibility.",
-      intro:
-        "You don't need to wait for politicians, government grants, or outside organizations to fix the problems outside your own front door. Real, lasting change begins when a few ordinary neighbours sit down together, pick one simple zero-cost task, and build trust through honest action. Start a small, non-political Nagrik Chetna Dal in your own mohalla today.",
-      ctaPrimary: "Explore The Commandos →",
-      ctaSecondary: "SHG Guide & Rules",
-    },
-    searchSection: {
-      title: "What is happening around you?",
-      subtitle:
-        "Explore real pilot initiatives led by ordinary citizens across New Delhi. No middlemen, no political banners—just transparent local work.",
-      placeholder: "Search locality, district or model...",
-      filters: [
-        { id: "all", label: "All" },
-        { id: "shg", label: "Cleanliness / SHG" },
-        { id: "education", label: "Education" },
-        { id: "blood", label: "Blood Donation" },
-        { id: "trees", label: "Trees / Environment" },
-      ],
-      verifiedBadge: "Verified",
-      viewBtn: "View story →",
-    },
-    formula: {
-      title: "The Chetna Formula",
-      subtitle: "How a few neighbours turn frustration into visible, respectful civic action.",
-      steps: [
-        {
-          num: "01",
-          title: "Start Small & Meet Over Tea",
-          desc: "You do not need fifty people or a formal office to begin. Just gather three to five trusted neighbours over a cup of tea and have an honest conversation about one neglected corner or years-old problem in your lane.",
-        },
-        {
-          num: "02",
-          title: "Start With Zero-Cost Action",
-          desc: "Never start by asking for money. Pick one or two simple tasks that require zero funds—like clearing dry debris, trimming overgrowth, or drafting a polite written letter to the local civic authority. Visible action builds trust faster than speeches.",
-        },
-        {
-          num: "03",
-          title: "Pool Only When Needed",
-          desc: "Once neighbours see genuine work happening, they will willingly support material costs like paint, planters, or lighting. Split the exact cost equally for that single task, share every receipt openly on WhatsApp, and never collect advance funds.",
-        },
-      ],
-    },
-    ledger: {
-      title: "Non-Money Help Ledger",
-      subtitle:
-        "Bring the thing that makes the next step possible. We never accept online donations or cash transfers on this platform—instead, neighbours pledge useful items, materials, or an hour of their time.",
-      readyLabel: "READY",
-      supportersLabel: "SUPPORTERS",
-      helpBtn: "I can help",
-      helpedToast: "Thank you! Your local pledge note has been recorded in this preview.",
-      items: [
-        {
-          id: "lane-lighting",
-          title: "Lane Safety & Reflective Paint",
-          location: "New Delhi • Local SHG Model",
-          desc: "Helping dark corners stay visible at night through community-donated reflective paint, brushes, and basic electrical tape—without any cash pooling.",
-          checklist: ["2 tins reflective paint", "4 paint brushes", "1 LED bulkhead light"],
-          progress: 68,
-          supporters: 7,
-        },
-        {
-          id: "saplings",
-          title: "Native Saplings & Tree Guards",
-          location: "New Delhi • Green Drive",
-          desc: "Neighbors contributing spare clay pots, home-composted soil, and native saplings like Neem and Amaltas to keep park boundaries green and shady.",
-          checklist: ["20 native saplings", "10 tree guards", "Organic compost bags"],
-          progress: 82,
-          supporters: 12,
-        },
-        {
-          id: "study-kit",
-          title: "Children's Books & Study Mats",
-          location: "New Delhi • Education Support",
-          desc: "Supporting verified neighbourhood children with clean notebooks, storybooks, and floor mats for evening tuition hours—delivered directly to the teacher.",
-          checklist: ["15 Hindi/English storybooks", "10 ruled notebooks", "2 cotton floor mats"],
-          progress: 55,
-          supporters: 5,
-        },
-      ],
-    },
-    models: [
-      {
-        id: "commandos",
-        num: "01",
-        category: "shg",
-        title: "The Commandos",
-        location: "New Delhi (~40 Households)",
-        badge: "Verified",
-        summary:
-          "How around 40 ordinary households formed a zero-hierarchy self-help group to reclaim neglected parks, renovate a centuries-old well, and build a lasting zero-encroachment culture.",
-        story: [
-          "Every neighbourhood has problems that people complain about for years while waiting for someone else to fix them. In our New Delhi locality, debris had piled up, abandoned vehicles blocked lanes, a centuries-old well lay forgotten, and local parks had been taken over by anti-social elements. Around 40 households decided to stop waiting and formed 'The Commandos'—a strictly non-political, zero-hierarchy neighbourhood self-help group.",
-          "The first rule was simplicity: create a WhatsApp group without formal titles like President or Secretary. Everyone was equal. Instead of jumping into arguments, we sat down politely with local street vendors—a cobbler, a key-maker, and a tea seller—and respectfully worked out better spots so their livelihoods continued without blocking the lane. We also submitted calm, stamped written requests to MCD, Traffic Police, the local Police Station, the MLA/Councillor, and the Forest Department.",
-          "Alongside peaceful night vigilance to discourage troublemakers, residents rolled up their sleeves to clear decades of debris, restore the old well, paint park walls and grills, and install roadside planters. Only during the active renovation phase did households voluntarily pool ₹500 per month into a completely transparent physical register maintained by a respected senior resident, with every single bill shared openly.",
-          "We strictly avoided political hijacking, aggressive confrontations, forceful collection, and demanding equal time from busy neighbours. Local contractors occasionally pitched in with spare tiles or bricks, and families voluntarily offered small gifts during weddings or anniversaries. The result went far beyond cleanliness: local MP and SHO visits, newspaper coverage, and warm 26 January Republic Day and 15 August Independence Day park celebrations that continue happily even today.",
-        ],
-        highlights: [
-          "Zero-hierarchy WhatsApp group with ~40 households",
-          "Polite vendor relocation + stamped written civic requests",
-          "Centuries-old well restored & parks reclaimed peacefully",
-          "₹500/month active-phase register kept by a senior resident",
-        ],
-      },
-      {
-        id: "education",
-        num: "02",
-        category: "education",
-        title: "Education Support",
-        location: "New Delhi (5–7 Friends)",
-        badge: "Verified",
-        summary:
-          "How a small circle of 5 to 7 close friends quietly funded the school fees of two young sisters for four years—directly to the school, with zero middlemen and full dignity.",
-        story: [
-          "You do not need a big charity gala to change a child's future. In our neighbourhood, two young sisters from an underprivileged household with no earning members were at risk of dropping out of school. Instead of starting an online fundraiser, a small circle of 5 to 7 close friends came together to quietly take responsibility for their monthly school fees.",
-          "Before committing, we verified the family's situation gently through a trusted local tuition teacher (Masterji) and visited the school directly. Every single fee payment was deposited straight to the school office—zero cash handouts and zero middlemen. Friends split the exact cost equally each month, and every receipt was shared transparently inside our private WhatsApp group.",
-          "Most importantly, we protected the children's dignity and privacy at all times. There were no staged photos, no social media publicity, and no awkward questions. For nearly four continuous years, both sisters stayed in school with confidence, proving that quiet, consistent friendship can achieve what large institutions often miss.",
-        ],
-        highlights: [
-          "5–7 friends sharing costs equally with zero publicity",
-          "Verified through local tuition teacher (Masterji) & school visits",
-          "Direct school fee payments—zero cash handouts or middlemen",
-          "Nearly 4 years of uninterrupted education with full dignity",
-        ],
-      },
-      {
-        id: "blood-donation",
-        num: "03",
-        category: "blood",
-        title: "Community Blood Donation Camp",
-        location: "New Delhi (118 Units Collected)",
-        badge: "Verified",
-        summary:
-          "Partnering with the Indian Red Cross Society for a warm, accessible neighbourhood blood donation camp that collected 118 units—far surpassing every expectation.",
-        story: [
-          "When we decided to organize a neighbourhood blood donation camp, we partnered directly with the Indian Red Cross Society so that every medical protocol was handled by certified doctors and staff. We picked an easy-to-reach local venue and kept our outreach simple and warm—using clean banners, small door stickers, and honest WhatsApp messages rather than loud announcements.",
-          "Because the camp felt welcoming and safe, neighbours showed up with friends, cousins, and colleagues. Minimal cooperative arrangements like water, fruit juice, and clean seating were handled transparently by local volunteers, and every donor received an official Red Cross certificate.",
-          "By the end of the day, the camp collected an extraordinary 118 units of blood. Even Dr. Vanashree from the Indian Red Cross Society was pleasantly surprised—having initially expected only 15 to 20 units from a local neighbourhood drive.",
-        ],
-        highlights: [
-          "Official medical partnership with Indian Red Cross Society",
-          "Warm outreach via stickers, simple banners & WhatsApp",
-          "118 units collected—Dr. Vanashree had expected only 15–20",
-          "Certified medical staff & official certificates for donors",
-        ],
-      },
-      {
-        id: "trees",
-        num: "04",
-        category: "trees",
-        title: "Plant Trees Save Environment",
-        location: "New Delhi (Child-Led Walk)",
-        badge: "Verified",
-        summary:
-          "A zero-cost, heartwarming morning awareness walk where local children carried handmade placards to remind elders why every tree matters.",
-        story: [
-          "Adults often ignore lectures and expensive hoardings, but nobody walks past a smiling child holding a handmade cardboard placard. Our Plant Trees Save Environment campaign was built on that simple human truth.",
-          "With zero budget and zero printed banners, neighbourhood children drew their own colourful messages about clean air, shade, and water conservation. We took a gentle, joyful morning walk through the locality together. There were no political slogans, no paid promotions, and no pressure—just pure warmth that made residents step out of their gates, smile, and pledge to protect the trees outside their homes.",
-        ],
-        highlights: [
-          "Zero-cost, child-led green awareness walk",
-          "Handmade cardboard placards drawn by local children",
-          "No political slogans, no paid banners, no pressure",
-          "Warm emotional connection with neighbourhood elders",
-        ],
-      },
-    ],
-    about: {
-      title: "Born from a promise. Rebuilt for every neighbourhood.",
-      story: [
-        "Race Chetna Foundation began in 2014 as a simple family promise. When our son Lakshay Tokas left for his Master's in Electronics at Georgia Tech University (2014–16), he promised to dedicate a share of his own earnings to educating underprivileged children. That heartfelt promise took shape as Race Foundation in New Delhi—supporting the education of two young sisters for nearly four years, launching The Commandos neighbourhood self-help group (~40 households), and organizing a community blood donation camp with the Indian Red Cross Society that collected 118 units.",
-        "After the 2020 pandemic reminded everyone how much neighbours truly depend on one another, we rebuilt and formally registered our effort as Race Chetna Foundation—a Section 8 non-profit civic initiative. Our platform, Nagrik Chetna Dal, exists for one humble reason: to share our proven, step-by-step grassroots lessons freely so any lane or mohalla in India can start their own non-political self-help group.",
-      ],
-      glanceTitle: "At a Glance",
-      glance: [
-        { label: "Legal Status", value: "Section 8 Non-Profit Company (Regn. No. 472700, MCA)" },
-        { label: "Directors", value: "Shailendra Tokas & Kiran Tokas" },
-        { label: "Roots", value: "2014 (formerly Race Foundation, New Delhi)" },
-        { label: "Ground Work", value: "The Commandos (~40 households) • 2 Girls' Education (~4 yrs) • 118 Units Blood Camp • Tree Awareness" },
-      ],
-      philosophyTitle: "Our Core Philosophy",
-      philosophy: [
-        { title: "Local Knowledge Beats Guesswork", desc: "Residents know the exact drain, dark corner, or park issue better than any outside agency." },
-        { title: "Zero Politics, Zero Waiting", desc: "Keep party banners and ego out of the lane so every neighbour feels safe joining in." },
-        { title: "Direct Ownership Creates Care", desc: "When families build or clean something together, they naturally protect it for years." },
-        { title: "Trust Grows From Action", desc: "Start with zero-cost visible work first; money and support follow naturally only when needed." },
-      ],
-    },
-    guide: {
-      title: "SHG Guide & Golden Rules",
-      intro:
-        "Starting a Nagrik Chetna Dal in your mohalla does not require permission, funding, or heavy paperwork. Follow these simple steps built from real ground experience.",
-      stepsTitle: "How to Start in 4 Gentle Steps",
-      steps: [
-        { title: "Gather 3 to 5 Trusted Neighbours", desc: "Start small over tea. Talk calmly about one or two problems that genuinely bother everyone on your street." },
-        { title: "Open a Simple WhatsApp Group", desc: "Add willing residents without creating formal titles like President, Secretary, or Treasurer. Everyone works as an equal." },
-        { title: "Pick One Zero-Cost First Task", desc: "Take 'Before' photos, then clear debris, trim overgrowth, or submit a polite stamped letter to the local civic authority." },
-        { title: "Grow Gently & Stay Transparent", desc: "Only when materials are needed, split the exact cost equally for that task. Let a respected senior resident hold the physical register." },
-      ],
-      rulesTitle: "9 Non-Negotiable Golden Rules",
-      rules: [
-        "Zero Politics — Never allow party flags, election slogans, or political hijacking.",
-        "Zero Hierarchy — No titles, no bosses, no power struggles.",
-        "Zero Advance Fundraising — Never collect open-ended monthly funds without a specific agreed task.",
-        "Keep a Non-Money Help Ledger — Welcome spare tools, paint, saplings, and volunteered time.",
-        "Zero Conflict — Solve disagreements politely with calm dialogue, never arguments.",
-        "Respect Everyone's Time — Participation is 100% voluntary; never demand equal hours.",
-        "Protect Dignity & Privacy — Never embarrass beneficiaries or neighbours on social media.",
-        "Complete Transparency — Share every receipt and stamped letter openly inside the group.",
-        "Independent Identity — Do not use Race Chetna Foundation's name or logo to collect money or make demands.",
-      ],
-      checklistBtn: "Download / Print 1-Page SHG Checklist (English)",
-    },
-    startPage: {
-      title: "Start in Your Mohalla",
-      body: "You don’t need a big team, an office, or funding to start a non-political self-help group (SHG) in your own area. Just find a few neighbours who care about the same local problem, follow a proven set of rules, pick one simple zero-cost task, and create visible change together.",
-      btn1: "Read The Commandos Story →",
-      btn2: "Read the SHG Guide & Rules →",
-    },
-    contact: {
-      title: "Contact Us",
-      subtitle:
-        "Have a question about starting a Nagrik Chetna Dal in your lane, or want to share your neighbourhood's before-and-after story? We would love to hear from you.",
-      emailLabel: "Official Email:",
-      email: "racefoundation2@gmail.com",
-      form: {
-        name: "Your Name",
-        location: "State / District / Locality",
-        contact: "Phone Number or Email",
-        message: "What would you like to start with in your mohalla?",
-        submit: "Send Message",
-        success: "Thank you for reaching out! Your message preview has been noted. You can also email us directly at racefoundation2@gmail.com.",
-      },
-      disclaimer:
-        "Disclaimer: Race Chetna Foundation does not collect online donations, advance funds, or membership fees through this website.",
-    },
-    footer: {
-      identity: "Non-political. Local. Together. Self-reliant. A Section 8 Civic Initiative.",
-      transparency: "Self-funded. Zero politics. 100% transparent.",
-      termsTitle: "Terms & Conditions",
-      disclaimerTitle: "Disclaimer",
-    },
+      start: "SHG Model",
+      help: "Pipeline"
+    }
   },
-
   hi: {
-    brand: {
+    topStrip: {
+      welcome: "आपका स्वागत है:",
       name: "रेस चेतना फाउंडेशन",
-      sub: "नागरिक चेतना दल",
-      tagline: "एक सेक्शन 8 नागरिक पहल",
-      trustStrip: "शून्य राजनीति • शून्य पदानुक्रम • कोई एडवांस फंड नहीं • 100% पारदर्शी",
+      type: "(एक सेक्शन 8 सामाजिक एवं नागरिक पहल)",
+      reg: "(पंजीकरण सं. 472700, MCA)"
     },
     nav: {
-      home: "होम",
-      about: "हमारे बारे में",
-      models: "कार्य मॉडल",
-      guide: "SHG गाइड और नियम",
-      contact: "संपर्क करें",
-      startCta: "अपने मोहल्ले में शुरुआत करें →",
-    },
-    bottomNav: {
-      explore: "देखें",
-      start: "शुरुआत",
-      help: "मदद",
+      brand: "रेस चेतना फाउंडेशन",
+      sub: "सेक्शन 8 सामाजिक एवं नागरिक पहल",
+      links: {
+        home: "होम",
+        initiatives: "हमारी पहलें",
+        ledger: "हेल्प लेज़र",
+        pipeline: "आगामी पहलें",
+        about: "RCF के बारे में"
+      }
     },
     hero: {
-      badge: "गैर-राजनीतिक। स्थानीय। साथ-साथ। आत्मनिर्भर।",
-      subTag: "रेस चेतना फाउंडेशन की एक सेक्शन 8 पहल",
-      title: "आपका मोहल्ला, आपकी ज़िम्मेदारी।",
-      intro:
-        "अपने घर के बाहर की समस्याओं को सुधारने के लिए नेताओं, सरकारी फंड या बाहरी मदद का इंतज़ार करने की ज़रूरत नहीं है। असली और टिकाऊ बदलाव तब शुरू होता है जब कुछ आम पड़ोसी एक साथ बैठकर एक छोटा, बिना खर्च वाला काम चुनते हैं और ईमानदार कोशिश से भरोसा बनाते हैं। आज ही अपने मोहल्ले में एक गैर-राजनीतिक नागरिक चेतना दल की शुरुआत करें।",
-      ctaPrimary: "The Commandos की कहानी →",
-      ctaSecondary: "SHG गाइड और नियम",
+      badge: "जन-नेतृत्व। व्यावहारिक। पारदर्शी।",
+      title: "व्यावहारिक और जन-सहयोग से मज़बूत समाज का निर्माण।",
+      sub: "रेस चेतना फाउंडेशन (पंजीकरण सं. 472700, MCA)",
+      desc: "रेस चेतना फाउंडेशन ऐसे सरल और ज़मीन पर आज़माए हुए सामाजिक व नागरिक मॉडल तैयार और साझा करता है, जिन्हें भारत के आम नागरिक अपने मोहल्ले में आसानी से लागू कर सकें। हमारे स्व-सहायता समूह मॉडल (नागरिक चेतना दल) और शिक्षा प्रयासों से लेकर 'चेतना साथी' जैसे आगामी स्वयंसेवी मंचों तक, हमारा ध्यान सिर्फ़ उसी काम पर है जो असल में असर दिखाता है।",
+      cta1: "हमारी पहलें देखें",
+      cta2: "अपने मोहल्ले में शुरू करें"
     },
-    searchSection: {
-      title: "आपके आस-पास क्या हो रहा है?",
-      subtitle:
-        "नई दिल्ली के आम नागरिकों द्वारा चलाए गए वास्तविक पायलट मॉडल देखें। न कोई बिचौलिया, न कोई राजनीतिक बैनर—सिर्फ पारदर्शी स्थानीय काम।",
-      placeholder: "इलाका, ज़िला या मॉडल खोजें...",
-      filters: [
-        { id: "all", label: "सभी" },
-        { id: "shg", label: "सफ़ाई / SHG" },
-        { id: "education", label: "शिक्षा" },
-        { id: "blood", label: "रक्तदान" },
-        { id: "trees", label: "पेड़ / पर्यावरण" },
-      ],
-      verifiedBadge: "सत्यापित",
-      viewBtn: "कहानी पढ़ें →",
-    },
-    formula: {
-      title: "चेतना फ़ॉर्मूला",
-      subtitle: "कैसे कुछ पड़ोसी मिलकर शिकायतों को सम्मानजनक और साफ़ दिखने वाले बदलाव में बदलते हैं।",
-      steps: [
-        {
-          num: "01",
-          title: "छोटी शुरुआत करें और चाय पर मिलें",
-          desc: "शुरू करने के लिए पचास लोगों या किसी दफ़्तर की ज़रूरत नहीं है। बस तीन से पाँच भरोसेमंद पड़ोसियों के साथ चाय पर बैठें और अपनी गली की किसी पुरानी समस्या पर ईमानदारी से बात करें।",
-        },
-        {
-          num: "02",
-          title: "शून्य-खर्च काम से शुरुआत करें",
-          desc: "कभी भी पहले पैसा माँगकर शुरुआत न करें। एक या दो ऐसे आसान काम चुनें जिनमें कोई पैसा न लगे—जैसे सूखा कचरा हटाना, झाड़ियाँ छाँटना, या स्थानीय विभाग को शालीन लिखित पत्र देना।",
-        },
-        {
-          num: "03",
-          title: "ज़्यादा ज़रूरत पर ही आपसी सहमति से योगदान",
-          desc: "जब पड़ोसियों को असली काम होता दिखता है, तो वे पेंट, गमलों या लाइटिंग के लिए खुद साथ आते हैं। केवल उसी एक काम का सही खर्च बराबर बाँटें और हर रसीद व्हाट्सऐप पर साझा करें।",
-        },
-      ],
-    },
-    ledger: {
-      title: "नॉन-मनी हेल्प लेजर",
-      subtitle:
-        "अगला कदम आसान बनाने वाली उपयोगी चीज़ साथ लाएँ। इस प्लेटफ़ॉर्म पर हम कोई ऑनलाइन चंदा या नकद राशि नहीं लेते—पड़ोसी सिर्फ उपयोगी सामान, सामग्री या अपना थोड़ा समय साझा करते हैं।",
-      readyLabel: "तैयार",
-      supportersLabel: "सहयोगी",
-      helpBtn: "मैं मदद कर सकता हूँ",
-      helpedToast: "धन्यवाद! इस प्रीव्यू में आपका स्थानीय सहयोग नोट कर लिया गया है।",
+    initiatives: {
+      heading: "हमारी पहलें",
+      sub: "रेस चेतना फाउंडेशन द्वारा तैयार और ज़मीन पर सफल रहे ऐसे मॉडल, जिन्हें भारत का कोई भी मोहल्ला अपना सकता है।",
       items: [
         {
-          id: "lane-lighting",
-          title: "गली सुरक्षा और रिफ़्लेक्टिव पेंट",
-          location: "नई दिल्ली • स्थानीय SHG मॉडल",
-          desc: "बिना नकद जमा किए, पड़ोसियों द्वारा दिए गए रिफ़्लेक्टिव पेंट, ब्रश और बेसिक लाइटिंग की मदद से अँधेरे कोनों को सुरक्षित बनाना।",
-          checklist: ["2 डिब्बे रिफ़्लेक्टिव पेंट", "4 पेंट ब्रश", "1 LED लाइट"],
-          progress: 68,
-          supporters: 7,
+          id: "ncd",
+          badge: "गैर-राजनीतिक • बिना पद • स्व-वित्तपोषित • 100% पारदर्शी",
+          title: "नागरिक चेतना दल (मोहल्ला SHG मॉडल)",
+          desc: "नई दिल्ली में लगभग 40 परिवारों के हमारे पायलट समूह 'द कमांडोज़' के साथ शुरू हुआ। पड़ोसियों ने मिलकर मलबा और लावारिस वाहन हटवाए, पार्क वापस सँवारे, एक पुराने कुएँ का जीर्णोद्धार किया, पौधे लगाए और राष्ट्रीय पर्व साथ मनाए—बिना किसी राजनीति, पद या एडवांस चंदे के।",
+          btn: "पूरी कहानी और नियम पढ़ें"
         },
         {
-          id: "saplings",
-          title: "देशी पौधे और ट्री गार्ड",
-          location: "नई दिल्ली • हरियाली अभियान",
-          desc: "पार्क को हरा-भरा और छायादार रखने के लिए घर के पुराने गमलों, खाद और नीम-अमलतास जैसे देशी पौधों का सहयोग।",
-          checklist: ["20 देशी पौधे", "10 ट्री गार्ड", "जैविक खाद के बैग"],
-          progress: 82,
-          supporters: 12,
+          id: "edu",
+          badge: "सीधे स्कूल को भुगतान • सत्यापित",
+          title: "शिक्षा सहयोग",
+          desc: "5–7 दोस्तों के एक छोटे समूह ने मिलकर दो बेटियों की चार साल की स्कूल फ़ीस उठाई। हर रुपया सीधे स्कूल में जमा किया गया और स्थानीय शिक्षकों से इसकी पुष्टि की गई—यह दिखाते हुए कि बिना बड़े तामझाम के भी सच्ची मदद हो सकती है।",
+          btn: ""
         },
         {
-          id: "study-kit",
-          title: "बच्चों की किताबें और दरी",
-          location: "नई दिल्ली • शिक्षा सहयोग",
-          desc: "स्थानीय बच्चों की शाम की पढ़ाई के लिए साफ़ कॉपियाँ, कहानी की किताबें और बैठने की दरी—सीधे शिक्षक के ज़रिए पहुँचाई गईं।",
-          checklist: ["15 हिंदी/अंग्रेज़ी किताबें", "10 कॉपियाँ", "2 सूती दरी"],
-          progress: 55,
-          supporters: 5,
+          id: "blood",
+          badge: "साझेदारी • जन-स्वास्थ्य",
+          title: "सामुदायिक रक्तदान शिविर",
+          desc: "इंडियन रेड क्रॉस सोसाइटी के सहयोग से केवल सादे स्टिकर और व्हाट्सएप संदेशों के ज़रिए आयोजित किया गया। पड़ोसियों के उत्साह से एक ही शिविर में 118 यूनिट रक्त एकत्र हुआ।",
+          btn: ""
         },
-      ],
+        {
+          id: "tree",
+          badge: "बच्चे और प्रकृति",
+          title: "वृक्ष जागरूकता अभियान",
+          desc: "मोहल्ले के बच्चों ने अपने हाथ से बनी तख्तियाँ लेकर जागरूकता पदयात्रा निकाली, ताकि लोग पेड़ों और अपने आसपास की हरियाली के प्रति ज़िम्मेदार बनें।",
+          btn: ""
+        }
+      ]
     },
-    models: [
-      {
-        id: "commandos",
-        num: "01",
-        category: "shg",
-        title: "The Commandos",
-        location: "नई दिल्ली (~40 परिवार)",
-        badge: "सत्यापित",
-        summary:
-          "कैसे लगभग 40 आम परिवारों ने बिना किसी पद या राजनीति के एक स्वयं सहायता समूह बनाया, उपेक्षित पार्कों और पुराने कुएँ का जीर्णोद्धार किया और अतिक्रमण-मुक्त माहौल तैयार किया।",
-        story: [
-          "हर मोहल्ले में कुछ ऐसी समस्याएँ होती हैं जिन पर लोग सालों शिकायत करते रहते हैं, लेकिन सुधार के लिए दूसरों का इंतज़ार करते हैं। हमारे नई दिल्ली इलाके में कचरा जमा था, लावारिस गाड़ियाँ रास्ते रोकती थीं, एक सदियों पुराना कुआँ बदहाल था और पार्कों में असामाजिक तत्वों का डेरा था। करीब 40 परिवारों ने इंतज़ार छोड़ने का फ़ैसला किया और 'The Commandos' नाम से एक पूरी तरह गैर-राजनीतिक, बिना पदानुक्रम वाला समूह शुरू किया।",
-          "पहला नियम बहुत सीधा था: एक व्हाट्सऐप ग्रुप बनाओ, लेकिन उसमें अध्यक्ष या सचिव जैसा कोई पद मत रखो। सभी बराबर थे। हमने स्थानीय मोची, चाबी वाले और चाय वाले भैया से झगड़ने के बजाय शालीनता से बात कर उनके काम के लिए बेहतर जगह तय की ताकि उनकी रोज़ी-रोटी भी चले और गली भी खुली रहे। साथ ही MCD, ट्रैफ़िक पुलिस, थाना, विधायक/पार्षद और वन विभाग को स्टैंप लगवाकर लिखित आवेदन दिए गए।",
-          "रात में शांतिपूर्ण निगरानी के साथ-साथ लोगों ने खुद आगे बढ़कर मलबा हटाया, पुराने कुएँ का जीर्णोद्धार किया, पार्क की दीवारों व ग्रिल की रंगाई की और सड़क किनारे गमले लगाए। सिर्फ़ सक्रिय निर्माण के दौर में परिवारों ने स्वेच्छा से ₹500 प्रति माह एक पारदर्शी रजिस्टर में जमा किए, जिसे इलाके के एक सम्मानित वरिष्ठ नागरिक ने सँभाला और हर रसीद ग्रुप में साझा की।",
-          "हमने राजनीतिक दखल, विवाद, ज़बरदस्ती चंदे और सबके बराबर समय देने के दबाव से पूरी तरह दूरी रखी। स्थानीय ठेकेदारों ने बची हुई ईंट-टाइलों से मदद की और परिवारों ने शादी-सालगिरह पर स्वेच्छा से छोटे सहयोग दिए। आज स्थानीय पार्कों में 26 जनवरी गणतंत्र दिवस और 15 अगस्त स्वतंत्रता दिवस के उत्सव पूरे उत्साह से लगातार मनाए जाते हैं।",
-        ],
-        highlights: [
-          "लगभग 40 परिवारों का बिना पद वाला व्हाट्सऐप समूह",
-          "शालीन संवाद और स्टैंप लगे लिखित सरकारी आवेदन",
-          "सदियों पुराने कुएँ का जीर्णोद्धार और पार्कों की वापसी",
-          "सक्रिय दौर में वरिष्ठ नागरिक के पास ₹500/माह का पारदर्शी रजिस्टर",
-        ],
-      },
-      {
-        id: "education",
-        num: "02",
-        category: "education",
-        title: "शिक्षा सहयोग",
-        location: "नई दिल्ली (5–7 मित्र)",
-        badge: "सत्यापित",
-        summary:
-          "कैसे 5 से 7 करीबी दोस्तों ने चुपचाप 4 साल तक दो छोटी बहनों की स्कूल फ़ीस सीधे स्कूल में जमा की—बिना किसी बिचौलिए और पूरी गरिमा के साथ।",
-        story: [
-          "किसी बच्चे का भविष्य सँवारने के लिए बड़े मंच या चंदा अभियान की ज़रूरत नहीं होती। हमारे इलाके में एक ज़रूरतमंद परिवार की दो छोटी बहनें थीं, जिनके घर में कोई कमाने वाला नहीं था और उनकी पढ़ाई छूटने का डर था। ऑनलाइन पैसे माँगने के बजाय 5 से 7 करीबी दोस्तों ने मिलकर चुपचाप उनकी मासिक स्कूल फ़ीस उठाने की ज़िम्मेदारी ली।",
-          "मदद शुरू करने से पहले हमने एक स्थानीय ट्यूशन टीचर (मास्टरजी) की मदद से स्थिति की संवेदनशीलता से पुष्टि की और सीधे स्कूल का दौरा किया। हर महीने फ़ीस सीधे स्कूल दफ़्तर में जमा होती थी—न कोई नकद लेन-देन, न कोई बिचौलिया। सभी दोस्त बराबर खर्च बाँटते और हर रसीद अपने निजी व्हाट्सऐप ग्रुप में साझा करते थे।",
-          "सबसे ज़रूरी बात: हमने बच्चों की गरिमा और निजता का पूरा सम्मान रखा। न कोई दिखावटी फ़ोटो खींची गई और न सोशल मीडिया पर प्रचार किया गया। करीब 4 लगातार वर्षों तक दोनों बहनें आत्मविश्वास से पढ़ सकीं।",
-        ],
-        highlights: [
-          "5–7 दोस्तों द्वारा बिना प्रचार के बराबर खर्च साझा करना",
-          "स्थानीय ट्यूशन टीचर (मास्टरजी) व स्कूल से पुष्टि",
-          "सीधे स्कूल फ़ीस भुगतान—कोई नकद या बिचौलिया नहीं",
-          "पूरी गरिमा के साथ करीब 4 वर्ष तक निरंतर पढ़ाई",
-        ],
-      },
-      {
-        id: "blood-donation",
-        num: "03",
-        category: "blood",
-        title: "सामुदायिक रक्तदान शिविर",
-        location: "नई दिल्ली (118 यूनिट रक्तदान)",
-        badge: "सत्यापित",
-        summary:
-          "भारतीय रेड क्रॉस सोसाइटी के साथ मिलकर एक सरल और आत्मीय रक्तदान शिविर, जिसमें उम्मीद से कहीं ज़्यादा 118 यूनिट रक्त एकत्र हुआ।",
-        story: [
-          "जब हमने मोहल्ले में रक्तदान शिविर लगाने का फ़ैसला किया, तो सीधे भारतीय रेड क्रॉस सोसाइटी (Indian Red Cross Society) के साथ साझेदारी की ताकि हर चिकित्सीय प्रक्रिया प्रमाणित डॉक्टरों व स्टाफ़ की देखरेख में हो। हमने आसान पहुँच वाला स्थानीय स्थान चुना और प्रचार को बेहद सरल व आत्मीय रखा—साफ़ बैनर, छोटे स्टिकर और सच्चे व्हाट्सऐप संदेश।",
-          "शिविर का माहौल सुरक्षित और अपनापन भरा था, इसलिए पड़ोसी अपने दोस्तों और रिश्तेदारों के साथ आगे आए। पानी, जूस और बैठने की सामान्य व्यवस्था स्वयंसेवकों ने मिलकर सँभाली और हर रक्तदाता को रेड क्रॉस का प्रमाण पत्र मिला।",
-          "दिन के अंत तक कुल 118 यूनिट रक्त एकत्र हुआ। इंडियन रेड क्रॉस सोसाइटी की निदेशक डॉ. वनश्री भी सुखद आश्चर्य में थीं—उन्हें स्थानीय स्तर पर केवल 15–20 यूनिट की ही उम्मीद थी।",
-        ],
-        highlights: [
-          "भारतीय रेड क्रॉस सोसाइटी के साथ आधिकारिक साझेदारी",
-          "स्टिकर, सरल बैनर और व्हाट्सऐप से आत्मीय संवाद",
-          "118 यूनिट रक्तदान—डॉ. वनश्री को 15–20 की उम्मीद थी",
-          "प्रमाणित मेडिकल स्टाफ़ और आधिकारिक प्रमाण पत्र",
-        ],
-      },
-      {
-        id: "trees",
-        num: "04",
-        category: "trees",
-        title: "पेड़ लगाओ पर्यावरण बचाओ अभियान",
-        location: "नई दिल्ली (बच्चों की पदयात्रा)",
-        badge: "सत्यापित",
-        summary:
-          "एक बिना खर्च वाली, दिल छू लेने वाली सुबह की जागरूकता यात्रा, जिसमें स्थानीय बच्चों ने अपने हाथों से बनी तख़्तियाँ लेकर बड़ों को हरियाली का संदेश दिया।",
-        story: [
-          "अक्सर बड़े लोग भाषणों और महँगे होर्डिंग्स को अनदेखा कर देते हैं, लेकिन जब कोई मुस्कुराता हुआ बच्चा अपने हाथ से बनाई तख़्ती लेकर चलता है, तो हर कोई रुककर देखता है। हमारा 'पेड़ लगाओ पर्यावरण बचाओ' अभियान इसी सरल मानवीय सोच पर आधारित था।",
-          "बिना किसी बजट या छपे हुए बैनर के, मोहल्ले के बच्चों ने साफ़ हवा, छाया और पानी पर अपने सुंदर संदेश खुद लिखे। हमने साथ मिलकर एक शांत और खुशगवार सुबह की पदयात्रा की। न कोई राजनीतिक नारा, न कोई दिखावा—बस सच्ची गर्माहट जिसने लोगों को अपने घरों से बाहर आकर मुस्कुराने और पेड़ों की रक्षा का संकल्प लेने के लिए प्रेरित किया।",
-        ],
-        highlights: [
-          "शून्य-खर्च, बच्चों द्वारा संचालित हरियाली जागरूकता यात्रा",
-          "बच्चों द्वारा खुद बनाई गई रंग-बिरंगी तख़्तियाँ",
-          "कोई राजनीतिक नारा, महँगा बैनर या दबाव नहीं",
-          "मोहल्ले के बुज़ुर्गों व परिवारों से सीधा भावनात्मक जुड़ाव",
-        ],
-      },
-    ],
-    about: {
-      title: "एक वादे से शुरुआत। हर मोहल्ले के लिए नई पहल।",
-      story: [
-        "रेस चेतना फाउंडेशन की शुरुआत 2014 में एक साधारण पारिवारिक वादे से हुई थी। जब हमारे बेटे लक्ष्य टोकस जॉर्जिया टेक यूनिवर्सिटी (2014–16) में इलेक्ट्रॉनिक्स में मास्टर्स के लिए गए, तो उन्होंने अपनी कमाई का एक हिस्सा ज़रूरतमंद बच्चों की शिक्षा में लगाने का वादा किया। उसी वादे ने नई दिल्ली में 'रेस फाउंडेशन' का रूप लिया—जहाँ दो छोटी बहनों की करीब 4 साल पढ़ाई, 'The Commandos' (~40 परिवारों का SHG), और भारतीय रेड क्रॉस सोसाइटी के साथ 118 यूनिट रक्तदान शिविर जैसे काम हुए।",
-        "2020 की महामारी के बाद हमने इसे 'रेस चेतना फाउंडेशन' (सेक्शन 8 गैर-लाभकारी कंपनी) के रूप में फिर से संगठित किया। हमारा प्लेटफ़ॉर्म 'नागरिक चेतना दल' सिर्फ एक विनम्र उद्देश्य के लिए है: हमारे आज़माए हुए सरल अनुभव सबको मुफ़्त उपलब्ध कराना ताकि भारत के किसी भी मोहल्ले के लोग अपना गैर-राजनीतिक स्वयं सहायता समूह शुरू कर सकें।",
+    shgStory: {
+      heading: "अपने मोहल्ले में 'नागरिक चेतना दल' शुरू करें",
+      ruleStrip: "नो पॉलिटिक्स • बिना पद • कोई एडवांस फंड नहीं • आत्मनिर्भर • 100% पारदर्शी",
+      storyTitle: "ज़्यादातर मोहल्ला ग्रुप क्यों टूट जाते हैं — और आपका ग्रुप कैसे बचा रह सकता है",
+      paragraphs: [
+        "पूरे भारत में लगभग हर गली और कॉलोनी में कुछ अच्छे लोग होते हैं जो सचमुच अपने आसपास की हालत सुधारना चाहते हैं। कोई टूटी हुई पार्क की दीवार की बात करता है, कोई मलबे के ढेर दिखाता है, और बड़ी उम्मीदों के साथ एक व्हाट्सएप ग्रुप बन जाता है। लेकिन कुछ ही हफ़्तों में वह जोश ठंडा पड़ जाता है। ऐसा इसलिए नहीं होता कि लोगों की नीयत ख़राब है—बल्कि इसलिए होता है क्योंकि ग्रुप में एक अनकहा नियम घुस जाता है: कि हर घर को बराबर पैसा और बराबर समय देना होगा। जब किसी पड़ोसी के पास उस महीने ₹500 नहीं होते, या किसी को रविवार सुबह परिवार के साथ ज़रूरी काम होता है, तो झिझक बढ़ने लगती है। धीरे-धीरे नाराज़गी झगड़े में बदल जाती है और ग्रुप टूट जाता है।",
+        "हमने यह कई बार होते देखा था, और हम जानते थे कि इसका एक सरल और मानवीय रास्ता होना चाहिए। यहीं से नई दिल्ली में लगभग 40 परिवारों के हमारे पायलट समूह 'द कमांडोज़' (नागरिक चेतना दल) में 'नॉन-मनी हेल्प लेज़र' की शुरुआत हुई। सोच बिल्कुल साफ़ थी: पैसा मदद करने का सिर्फ़ एक तरीक़ा है, किसी पड़ोसी के सम्मान का पैमाना नहीं। जब हमने मलबा हटवाना, पार्क सँवारना और पुराना कुआँ सुधारना शुरू किया, तो हमने सिर्फ़ रुपये गिनना बंद कर दिया और हर उस मदद को गिनना शुरू किया जिससे काम आगे बढ़ता था।",
+        "अगर किसी पड़ोसी ने दो सीढ़ियाँ और ब्रश दिए, तो उसकी क़ीमत नकद पैसों जितनी ही थी। अगर किसी ने धूप में काम कर रहे लोगों के लिए पानी और चाय पहुँचाई, तो उसे भी उतने ही सम्मान से लिखा गया। किसी ने दो घंटे मज़दूर की देखरेख की, किसी ने फ़ोन पर छोटा-सा संदेश बनाया, फ़ोटो लीं, या लावारिस गाड़ी हटवाने के लिए एक सही फ़ोन कॉल किया। जहाँ सच में पेंट या सीमेंट जैसी सामग्री की ज़रूरत पड़ी, वहाँ कुछ पड़ोसियों ने स्वेच्छा से ठीक उतनी ही राशि मिलाई, बिल ग्रुप में डाला और हिसाब शून्य पर बंद कर दिया—कोई एडवांस वसूली नहीं, कोई तकाज़ा नहीं, और कोई पद या ऊँच-नीच नहीं।",
+        "एक सीधे-से सिद्धांत ने सबको जोड़े रखा: आप जितनी आसानी से दे सकें उतना दें, और सामने वाला जितनी आसानी से ले या निभा सके उतना ही अपेक्षा रखें। न किसी को कम पैसे देने पर शर्मिंदा किया गया, और न ही हर रविवार आने का दबाव डाला गया। हर छोटा योगदान—चाहे वह झाड़ू हो, एक घंटा समय, कोई संपर्क, या ₹500—एक सादी कॉपी और काम के बाद ग्रुप में तीन लाइन के धन्यवाद संदेश में दर्ज होता रहा। जब लोगों को दबाव की जगह सम्मान मिलता है, तो वे दूर नहीं जाते, बल्कि बार-बार साथ आते हैं।",
+        "भारत के हर मोहल्ले के लिए यह एक बड़ा और सच्चा अवसर है। अपने घर के आसपास की जगह को सँवारने के लिए आपको किसी नेता, सरकारी ग्रांट या भारी-भरकम कमेटी का इंतज़ार करने की ज़रूरत नहीं है। बस कुछ ईमानदार पड़ोसी, एक छोटा पहला काम, और हर तरह की मदद को बराबर सम्मान देने का हौसला चाहिए।"
       ],
-      glanceTitle: "एक नज़र में",
-      glance: [
-        { label: "कानूनी स्थिति", value: "सेक्शन 8 गैर-लाभकारी कंपनी (पंजीकरण सं. 472700, MCA)" },
-        { label: "निदेशक", value: "शैलेंद्र टोकस एवं किरण टोकस" },
-        { label: "जड़ें", value: "2014 (पूर्व में रेस फाउंडेशन, नई दिल्ली)" },
-        { label: "मुख्य कार्य", value: "The Commandos (~40 परिवार) • 2 बच्चियों की शिक्षा (~4 वर्ष) • 118 यूनिट रक्तदान • पेड़ जागरूकता" },
-      ],
-      philosophyTitle: "हमारा मूल सिद्धांत",
-      philosophy: [
-        { title: "स्थानीय समझ सबसे बेहतर", desc: "गली के निवासी ही हर नाली, अँधेरे कोने और पार्क की असली ज़रूरत को सबसे सही समझते हैं।" },
-        { title: "शून्य राजनीति, शून्य इंतज़ार", desc: "पार्टी बैनर और अहंकार को बाहर रखें ताकि हर पड़ोसी बेझिझक जुड़ सके।" },
-        { title: "अपनापन ही रखरखाव है", desc: "जब परिवार मिलकर किसी जगह को सुधारते हैं, तो वे खुद सालों उसकी देखभाल करते हैं।" },
-        { title: "काम से बढ़ता भरोसा", desc: "पहले बिना पैसे वाला काम करके दिखाएँ; सहयोग अपने आप ज़रूरत पड़ने पर मिलता है।" },
-      ],
-    },
-    guide: {
-      title: "SHG गाइड और स्वर्णिम नियम",
-      intro:
-        "अपने मोहल्ले में नागरिक चेतना दल शुरू करने के लिए किसी अनुमति, फंडिंग या भारी काग़ज़ी कार्रवाई की ज़रूरत नहीं है। बस इन सरल चरणों को अपनाएँ।",
-      stepsTitle: "शुरुआत के 4 सरल चरण",
-      steps: [
-        { title: "3 से 5 भरोसेमंद पड़ोसी जोड़ें", desc: "चाय पर छोटी सी बैठक करें और गली की एक-दो असली समस्याओं पर शांत मन से बात करें।" },
-        { title: "एक सरल व्हाट्सऐप ग्रुप बनाएँ", desc: "अध्यक्ष, सचिव या कोषाध्यक्ष जैसे किसी पद के बिना सभी बराबर सदस्य के रूप में जुड़ें।" },
-        { title: "एक बिना खर्च वाला काम चुनें", desc: "पहले की फ़ोटो लें, फिर मलबा हटाएँ, झाड़ियाँ छाँटें या स्थानीय विभाग को स्टैंप वाला पत्र दें।" },
-        { title: "पारदर्शिता के साथ आगे बढ़ें", desc: "जब किसी सामग्री की ज़रूरत हो, तभी सही खर्च बराबर बाँटें और रजिस्टर किसी सम्मानित वरिष्ठ निवासी को दें।" },
-      ],
-      rulesTitle: "9 अटल स्वर्णिम नियम",
+      rulesTitle: "तीन अनकहे नियम जिन्होंने 'द कमांडोज़' को जोड़े रखा",
       rules: [
-        "शून्य राजनीति — कोई पार्टी झंडा, चुनावी नारा या राजनीतिक दखल नहीं।",
-        "शून्य पदानुक्रम — कोई पद नहीं, कोई बॉस नहीं।",
-        "कोई एडवांस फंड नहीं — बिना तय काम के कभी मासिक चंदा इकट्ठा न करें।",
-        "नॉन-मनी हेल्प लेजर रखें — औज़ार, पेंट, पौधों और समय के सहयोग का स्वागत करें।",
-        "शून्य विवाद — हर असहमति को शांत संवाद से सुलझाएँ, बहस से नहीं।",
-        "हर किसी के समय का सम्मान — भागीदारी 100% स्वैच्छिक है; बराबर घंटे देने का दबाव न डालें।",
-        "गरिमा और निजता की रक्षा — किसी भी मदद लेने वाले या पड़ोसी को शर्मिंदा न करें।",
-        "पूर्ण पारदर्शिता — हर रसीद और स्टैंप लगे पत्र की कॉपी ग्रुप में साझा करें।",
-        "स्वतंत्र पहचान — पैसे जमा करने या माँग रखने के लिए रेस चेतना फाउंडेशन के नाम/लोगो का उपयोग न करें।",
+        {
+          quote: "\"हुकुमचंद और रायचंद नहीं, सिर्फ़ करमचंद बनो।\"",
+          text: "सिर्फ़ आदेश देने वाले या बालकनी में खड़े होकर सलाह देने वाले मत बनो—वह बनो जो असल में हाथ बँटाकर काम पूरा करे। हमारे ग्रुप में नेतृत्व उसी का था जो झाड़ू उठा ले, सही फ़ोन घुमा दे, या समय पर पहुँच जाए।"
+        },
+        {
+          quote: "\"तन से दे या धन से दे... पर जो भी हो, मन से दे।\"",
+          text: "चाहे आप समय और मेहनत से मदद करें या पैसे से—पूरे मन से करें। किसी ने इस बात का हिसाब नहीं रखा कि किसने ज़्यादा किया और किसने कम; सबसे बड़ी बात थी साफ़ नीयत और बिना मनमुटाव का साथ।"
+        },
+        {
+          quote: "राजनीति और नेताओं को ग्रुप से दूर रखें—और अपनी एकता को प्रेशर ग्रुप की तरह इस्तेमाल करें।",
+          text: "जिस दिन कोई मोहल्ला ग्रुप किसी पार्टी या नेता से जुड़ जाता है, पड़ोसी खेमों में बँट जाते हैं। पूरी तरह गैर-राजनीतिक रहकर रोज़मर्रा के मुद्दों पर एकजुट रहने से स्थानीय एजेंसियों पर हमारा असर कई गुना ज़्यादा रहा—और इसने कमाल का काम किया।"
+        }
       ],
-      checklistBtn: "1-पेज SHG चेकलिस्ट प्रिंट / डाउनलोड करें (English)",
+      exampleTitle: "नॉन-मनी हेल्प लेज़र की एक असली मिसाल",
+      exampleText: "काम: पार्क के कोने की दीवार की रँगाई (रविवार सुबह)। रमेश जी ने दो सीढ़ियाँ और ब्रश उपलब्ध कराए। सुरेश जी और बच्चों ने दो घंटे मलबा हटाया और रँगाई में मदद की। सुनीता जी ने धूप में काम कर रहे साथियों के लिए पानी और चाय पहुँचाई। तीन पड़ोसियों ने पेंट व थिनर के लिए ₹1,200 मिलाए, बिल व्हाट्सएप ग्रुप में साझा किया और बकाया ₹0 कर दिया।"
     },
-    startPage: {
-      title: "अपने मोहल्ले में शुरुआत करें",
-      body: "अपने इलाके में एक गैर-राजनीतिक स्वयं सहायता समूह (SHG) शुरू करने के लिए न बड़ी टीम चाहिए, न दफ़्तर और न ही बड़ा फंड। बस कुछ ऐसे पड़ोसी जोड़ें जिन्हें उसी समस्या की चिंता है, आज़माए हुए नियम अपनाएँ, एक सरल बिना खर्च वाला काम चुनें और साथ मिलकर साफ़ दिखने वाला बदलाव लाएँ।",
-      btn1: "The Commandos की कहानी पढ़ें →",
-      btn2: "SHG गाइड और नियम पढ़ें →",
+    pipeline: {
+      heading: "आगामी पहलें (पाइपलाइन में)",
+      sub: "रेस चेतना फाउंडेशन द्वारा तैयार की जा रही नई स्वयंसेवी पहलें।",
+      items: [
+        {
+          badge: "100% स्वयंसेवी • वरिष्ठ नागरिक सहयोग",
+          title: "चेतना 'साथी' ऐप",
+          status: "जल्द आ रहा है",
+          desc: "एक स्थानीय डिजिटल मंच जो ज़रूरत पड़ने पर वरिष्ठ नागरिकों को आसपास के विश्वसनीय स्वयंसेवकों से जोड़कर रोज़मर्रा के कामों में मदद पहुँचाएगा।"
+        },
+        {
+          badge: "कार्य प्रगति पर",
+          title: "और सामुदायिक गाइड्स",
+          status: "आगामी",
+          desc: "भारत के मोहल्लों के लिए आसान और व्यावहारिक सामाजिक व नागरिक मार्गदर्शिकाओं का विस्तार।"
+        }
+      ]
     },
-    contact: {
-      title: "संपर्क करें",
-      subtitle:
-        "अपने मोहल्ले में नागरिक चेतना दल शुरू करने के बारे में कोई सवाल हो, या अपने इलाके की पहले और बाद की कहानी साझा करनी हो—हमसे ज़रूर जुड़ें।",
-      emailLabel: "आधिकारिक ईमेल:",
-      email: "racefoundation2@gmail.com",
-      form: {
-        name: "आपका नाम",
-        location: "राज्य / ज़िला / इलाका",
-        contact: "फ़ोन नंबर या ईमेल",
-        message: "आप अपने मोहल्ले में किस काम से शुरुआत करना चाहते हैं?",
-        submit: "संदेश भेजें",
-        success: "संपर्क करने के लिए धन्यवाद! आपका संदेश इस प्रीव्यू में नोट कर लिया गया है। आप हमें सीधे racefoundation2@gmail.com पर भी ईमेल कर सकते हैं।",
-      },
-      disclaimer:
-        "अस्वीकरण: रेस चेतना फाउंडेशन इस वेबसाइट के माध्यम से कोई ऑनलाइन चंदा, एडवांस फंड या सदस्यता शुल्क नहीं लेता है।",
+    about: {
+      heading: "रेस चेतना फाउंडेशन के बारे में",
+      text: "रेस चेतना फाउंडेशन एक पंजीकृत सेक्शन 8 सामाजिक एवं नागरिक पहल है (पंजीकरण सं. 472700, MCA)। हमारा उद्देश्य ज़मीन पर सचमुच काम करने वाले तरीक़ों को दर्ज करना, उन्हें आसान भाषा में सबके साथ साझा करना, और देश भर के नागरिकों को अपने मोहल्ले में आत्मनिर्भर व व्यावहारिक समाधान बनाने के लिए प्रेरित करना है।"
     },
     footer: {
-      identity: "गैर-राजनीतिक। स्थानीय। साथ-साथ। आत्मनिर्भर। एक सेक्शन 8 नागरिक पहल।",
-      transparency: "स्वयं-पोषित। शून्य राजनीति। 100% पारदर्शी।",
-      termsTitle: "नियम और शर्तें",
-      disclaimerTitle: "अस्वीकरण",
+      ngo: "रेस चेतना फाउंडेशन — एक सेक्शन 8 सामाजिक एवं नागरिक पहल (पंजीकरण सं. 472700, MCA)",
+      note: "नागरिक चेतना दल, रेस चेतना फाउंडेशन के अंतर्गत एक स्व-सहायता समूह (SHG) पहल है। इसके मूल सिद्धांत (गैर-राजनीतिक • बिना पद • कोई एडवांस फंड नहीं • स्व-वित्तपोषित • 100% पारदर्शी) विशेष रूप से नागरिक चेतना दल समूहों पर लागू होते हैं।"
     },
-  },
+    bottomNav: {
+      explore: "पहलें",
+      start: "SHG मॉडल",
+      help: "पाइपलाइन"
+    }
+  }
 };
