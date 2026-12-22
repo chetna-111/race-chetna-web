@@ -1,81 +1,80 @@
 import React, { useState, useEffect } from "react";
 import { content } from "./data/content";
 import {
+  Home as HomeIcon,
   Compass,
-  Rocket,
-  HeartHandshake,
+  BookOpen,
+  Info,
   Menu,
   X,
   ArrowRight,
-  ShieldCheck,
-  Home as HomeIcon
+  ChevronDown,
+  ChevronUp,
+  Mail
 } from "lucide-react";
 
 export default function App() {
   const [lang, setLang] = useState("en");
   const [page, setPage] = useState("home");
+  const [selectedModelId, setSelectedModelId] = useState(null);
+  const [openPhase, setOpenPhase] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const t = content[lang];
 
-  const navigate = (targetPage) => {
+  const t = content[lang];
+  const fontClass =
+    lang === "hi"
+      ? "font-['Noto_Sans_Devanagari',sans-serif]"
+      : "font-['Plus_Jakarta_Sans',Inter,sans-serif]";
+
+  const navigate = (targetPage, modelId = null) => {
     setPage(targetPage);
+    setSelectedModelId(modelId);
     setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [page]);
+  }, [page, selectedModelId]);
 
-  const navItems = [
-    { id: "home", label: t.nav.links.home },
-    { id: "initiatives", label: t.nav.links.initiatives },
-    { id: "ledger", label: t.nav.links.ledger },
-    { id: "pipeline", label: t.nav.links.pipeline },
-    { id: "about", label: t.nav.links.about }
-  ];
+  const selectedModel = t.modelsPage.models.find(
+    (m) => m.id === selectedModelId
+  );
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#1C1C1C] font-sans flex flex-col pb-24">
-      {/* Top Strip: Race Chetna Foundation Identity */}
-      <div className="bg-[#1B4332] text-white text-center px-3 py-2 leading-tight">
-        <div className="text-[10px] uppercase tracking-wider opacity-85">
-          {t.topStrip.welcome}
-        </div>
-        <div className="text-sm sm:text-base font-bold tracking-wide">
-          {t.topStrip.name}
-        </div>
-        <div className="text-[11px] opacity-90">
-          {t.topStrip.type} • {t.topStrip.reg}
-        </div>
+    <div
+      className={`min-h-screen bg-[#FAFAF7] text-[#222826] flex flex-col pb-24 ${fontClass}`}
+    >
+      {/* Top Strip: ONLY place with Section 8 / MCA Regn. */}
+      <div className="bg-[#1E4D3B] text-white text-center px-3 py-2 text-[11px] sm:text-xs font-medium tracking-wide">
+        {t.topStrip}
       </div>
 
-      {/* Header / Navbar */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-2.5 flex items-center justify-between">
+      {/* Header */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#D6DFD9] px-4 py-2.5 flex items-center justify-between">
         <button
           onClick={() => navigate("home")}
           className="flex items-center gap-2.5 text-left"
         >
-          <div className="w-9 h-9 rounded-full bg-[#1B4332] text-white flex items-center justify-center font-bold text-sm shrink-0">
-            RC
+          <div className="w-9 h-9 rounded-full bg-[#1E4D3B] text-white flex items-center justify-center font-bold text-xs shrink-0">
+            NCD
           </div>
           <div className="leading-tight">
-            <div className="font-bold text-sm text-[#1B4332]">
-              {t.nav.brand}
+            <div className="font-bold text-[15px] text-[#1E4D3B]">
+              {t.brandName}
             </div>
-            <div className="text-[11px] text-stone-500">{t.nav.sub}</div>
+            <div className="text-[11px] text-[#C86D3B] font-semibold">
+              {t.brandSub}
+            </div>
           </div>
         </button>
 
         <div className="flex items-center gap-2">
-          {/* EN / Hindi Toggle */}
-          <div className="flex items-center bg-stone-100 rounded-full p-0.5 border border-stone-200">
+          <div className="flex items-center bg-[#F0F4F1] rounded-full p-0.5 border border-[#D6DFD9]">
             <button
               onClick={() => setLang("en")}
               className={`px-2.5 py-1 text-xs font-semibold rounded-full transition ${
-                lang === "en"
-                  ? "bg-[#1B4332] text-white"
-                  : "text-stone-600 hover:text-stone-900"
+                lang === "en" ? "bg-[#1E4D3B] text-white" : "text-[#222826]"
               }`}
             >
               EN
@@ -83,300 +82,455 @@ export default function App() {
             <button
               onClick={() => setLang("hi")}
               className={`px-2.5 py-1 text-xs font-semibold rounded-full transition ${
-                lang === "hi"
-                  ? "bg-[#1B4332] text-white"
-                  : "text-stone-600 hover:text-stone-900"
+                lang === "hi" ? "bg-[#1E4D3B] text-white" : "text-[#222826]"
               }`}
             >
               हिन्दी
             </button>
           </div>
-
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="p-2 rounded-lg border border-stone-200 text-stone-700"
-            aria-label="Toggle Menu"
+            className="p-2 rounded-xl border border-[#D6DFD9] text-[#1E4D3B]"
+            aria-label="Menu"
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </header>
 
-      {/* Dropdown Menu */}
+      {/* Dropdown Navigation */}
       {menuOpen && (
-        <div className="bg-white border-b border-stone-200 px-4 py-3 flex flex-col gap-1 shadow-sm sticky top-[57px] z-30">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => navigate(item.id)}
-              className={`text-left px-3 py-2 rounded-lg text-sm font-medium transition ${
-                page === item.id
-                  ? "bg-[#1B4332]/10 text-[#1B4332] font-bold"
-                  : "text-stone-700 hover:bg-stone-100"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+        <div className="bg-white border-b border-[#D6DFD9] px-4 py-3 flex flex-col gap-1 shadow-sm sticky top-[57px] z-30">
+          {["home", "models", "guide", "about", "contact", "terms", "disclaimer"].map(
+            (key) => (
+              <button
+                key={key}
+                onClick={() => navigate(key)}
+                className={`text-left px-3 py-2 rounded-xl text-[15px] transition ${
+                  page === key
+                    ? "bg-[#F0F4F1] text-[#1E4D3B] font-bold"
+                    : "text-[#222826] hover:bg-[#F0F4F1]/60"
+                }`}
+              >
+                {t.nav[key]}
+              </button>
+            )
+          )}
         </div>
       )}
 
-      {/* Main Content Container (Dedicated Page Views) */}
-      <main className="max-w-3xl mx-auto px-4 w-full flex-1">
-        {/* PAGE 1: HOME */}
+      {/* Main Content */}
+      <main className="max-w-4xl mx-auto px-4 w-full flex-1">
+        {/* HOME PAGE */}
         {page === "home" && (
-          <section className="pt-6 pb-8 text-center">
-            <div className="inline-flex items-center gap-1.5 bg-stone-100 border border-stone-200 text-[#1B4332] text-[11px] font-semibold px-3 py-1 rounded-full mb-4">
-              <ShieldCheck size={14} className="text-[#C86432]" />
-              <span>{t.hero.badge}</span>
-            </div>
-
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#1B4332] leading-snug mb-2">
-              {t.hero.title}
-            </h1>
-
-            <p className="text-xs sm:text-sm font-semibold text-[#C86432] mb-4">
-              {t.hero.sub}
-            </p>
-
-            <p className="text-sm sm:text-base text-stone-700 leading-relaxed mb-6">
-              {t.hero.desc}
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
-              <button
-                onClick={() => navigate("initiatives")}
-                className="bg-[#1B4332] text-white font-semibold text-sm px-6 py-3 rounded-full shadow-sm hover:opacity-95 transition flex items-center justify-center gap-2"
-              >
-                {t.hero.cta1} <ArrowRight size={16} />
-              </button>
-              <button
-                onClick={() => navigate("ledger")}
-                className="bg-[#C86432] text-white font-semibold text-sm px-6 py-3 rounded-full shadow-sm hover:opacity-95 transition flex items-center justify-center gap-2"
-              >
-                {t.hero.cta2} <ArrowRight size={16} />
-              </button>
-            </div>
-
-            {/* Quick Navigation Cards on Home */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-              <button
-                onClick={() => navigate("pipeline")}
-                className="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm hover:border-[#1B4332]/40 transition"
-              >
-                <div className="text-[10px] font-bold text-[#C86432] uppercase mb-1">
-                  {t.pipeline.heading}
-                </div>
-                <div className="text-sm font-bold text-[#1B4332] flex items-center justify-between">
-                  <span>{t.pipeline.items[0].title}</span>
-                  <ArrowRight size={15} />
-                </div>
-              </button>
-              <button
-                onClick={() => navigate("about")}
-                className="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm hover:border-[#1B4332]/40 transition"
-              >
-                <div className="text-[10px] font-bold text-[#1B4332] uppercase mb-1">
-                  {t.nav.links.about}
-                </div>
-                <div className="text-sm font-bold text-[#1B4332] flex items-center justify-between">
-                  <span>{t.nav.brand}</span>
-                  <ArrowRight size={15} />
-                </div>
-              </button>
-            </div>
-          </section>
-        )}
-
-        {/* PAGE 2: INITIATIVES */}
-        {page === "initiatives" && (
-          <section className="pt-6 pb-8">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#1B4332] mb-1">
-              {t.initiatives.heading}
-            </h1>
-            <p className="text-sm text-stone-600 mb-5">{t.initiatives.sub}</p>
-
-            <div className="grid gap-4">
-              {t.initiatives.items.map((item) => (
-                <div
-                  key={item.id}
-                  className="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm"
+          <div className="pt-6 pb-8 space-y-6">
+            <section className="text-center">
+              <div className="inline-block bg-[#F0F4F1] border border-[#D6DFD9] text-[#C86D3B] text-[11px] font-bold px-3 py-1 rounded-full mb-4 tracking-wide">
+                {t.home.badge}
+              </div>
+              <h1 className="text-2xl sm:text-4xl font-bold text-[#1E4D3B] leading-tight mb-4">
+                {t.home.headline}
+              </h1>
+              <p className="text-[15px] sm:text-base leading-[1.6] text-[#222826] max-w-2xl mx-auto mb-6">
+                {t.home.subtext}
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <button
+                  onClick={() => navigate("models", "commandos")}
+                  className="bg-[#1E4D3B] text-white font-semibold text-[15px] px-6 py-3 rounded-xl shadow-sm hover:opacity-95 transition"
                 >
-                  <div className="inline-block text-[10px] font-bold tracking-wide text-[#C86432] bg-orange-50 border border-orange-100 px-2.5 py-1 rounded-full mb-2.5">
-                    {item.badge}
-                  </div>
-                  <h2 className="text-base sm:text-lg font-bold text-[#1B4332] mb-2">
-                    {item.title}
-                  </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
-                    {item.desc}
-                  </p>
-                  {item.btn && (
-                    <button
-                      onClick={() => navigate("ledger")}
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B4332] hover:text-[#C86432] transition"
-                    >
-                      {item.btn} <ArrowRight size={15} />
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+                  {t.home.cta1}
+                </button>
+                <button
+                  onClick={() => navigate("guide")}
+                  className="bg-[#C86D3B] text-white font-semibold text-[15px] px-6 py-3 rounded-xl shadow-sm hover:opacity-95 transition"
+                >
+                  {t.home.cta2}
+                </button>
+              </div>
+            </section>
 
-        {/* PAGE 3: NAGRIK CHETNA DAL / NON-MONEY HELP LEDGER */}
-        {page === "ledger" && (
-          <section className="pt-6 pb-8">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#1B4332] mb-2">
-              {t.shgStory.heading}
-            </h1>
-            <div className="bg-[#1B4332] text-white text-[11px] font-semibold px-3 py-2 rounded-xl text-center mb-5">
-              {t.shgStory.ruleStrip}
-            </div>
-
-            <h2 className="text-lg font-bold text-[#C86432] mb-3">
-              {t.shgStory.storyTitle}
-            </h2>
-
-            <div className="space-y-4 text-sm sm:text-base text-stone-800 leading-relaxed">
-              {t.shgStory.paragraphs.map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
-            </div>
-
-            {/* 3 Thumb Rules */}
-            <div className="mt-8 bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
-              <h3 className="text-base sm:text-lg font-bold text-[#1B4332] mb-4">
-                {t.shgStory.rulesTitle}
-              </h3>
-              <div className="space-y-4">
-                {t.shgStory.rules.map((r, i) => (
+            {/* 3-Step Formula */}
+            <section>
+              <h2 className="text-lg sm:text-xl font-bold text-[#1E4D3B] mb-3 text-center">
+                {t.home.formulaHeading}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {t.home.steps.map((s) => (
                   <div
-                    key={i}
-                    className="border-l-4 border-[#C86432] pl-3.5 py-0.5"
+                    key={s.num}
+                    className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-4 shadow-sm"
                   >
-                    <p className="font-bold text-sm text-[#1B4332] mb-1">
-                      {r.quote}
-                    </p>
-                    <p className="text-sm text-stone-700 leading-relaxed">
-                      {r.text}
+                    <div className="text-xs font-bold text-[#C86D3B] mb-1">
+                      {s.num}
+                    </div>
+                    <h3 className="font-bold text-[16px] text-[#1E4D3B] mb-1.5">
+                      {s.title}
+                    </h3>
+                    <p className="text-[15px] leading-[1.6] text-[#222826]">
+                      {s.text}
                     </p>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
 
-            {/* Example Card */}
-            <div className="mt-5 bg-stone-100 border border-stone-200 rounded-2xl p-4">
-              <h4 className="font-bold text-sm text-[#1B4332] mb-1.5">
-                {t.shgStory.exampleTitle}
-              </h4>
-              <p className="text-sm text-stone-700 leading-relaxed">
-                {t.shgStory.exampleText}
+            {/* Start in Your Mohalla */}
+            <section className="bg-white border border-[#D6DFD9] rounded-xl p-5 shadow-sm text-center">
+              <h2 className="text-lg font-bold text-[#1E4D3B] mb-2">
+                {t.home.startTitle}
+              </h2>
+              <p className="text-[15px] leading-[1.6] text-[#222826] mb-4">
+                {t.home.startText}
               </p>
-            </div>
-          </section>
+              <button
+                onClick={() => navigate("models")}
+                className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#C86D3B] hover:underline"
+              >
+                {t.nav.models} <ArrowRight size={16} />
+              </button>
+            </section>
+          </div>
         )}
 
-        {/* PAGE 4: PIPELINE */}
-        {page === "pipeline" && (
-          <section className="pt-6 pb-8">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#1B4332] mb-1">
-              {t.pipeline.heading}
+        {/* WORKING MODELS PAGE (2x2 Grid on Desktop) */}
+        {page === "models" && !selectedModel && (
+          <div className="pt-6 pb-8">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1E4D3B] mb-1">
+              {t.modelsPage.heading}
             </h1>
-            <p className="text-sm text-stone-600 mb-5">{t.pipeline.sub}</p>
+            <p className="text-[15px] leading-[1.6] text-[#222826]/80 mb-5">
+              {t.modelsPage.sub}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {t.modelsPage.models.map((m) => (
+                <div
+                  key={m.id}
+                  onClick={() => navigate("models", m.id)}
+                  className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 shadow-sm cursor-pointer hover:border-[#1E4D3B]/50 transition flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="inline-block text-[10px] font-bold text-[#C86D3B] bg-white border border-[#D6DFD9] px-2.5 py-1 rounded-full mb-2.5">
+                      {m.badge}
+                    </div>
+                    <h2 className="text-[17px] font-bold text-[#1E4D3B] mb-2">
+                      {m.title}
+                    </h2>
+                    <p className="text-[15px] leading-[1.6] text-[#222826] mb-4">
+                      {m.summary}
+                    </p>
+                  </div>
+                  <div className="text-[14px] font-bold text-[#C86D3B]">
+                    {t.modelsPage.readFull}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
-            <div className="grid gap-4">
-              {t.pipeline.items.map((item, i) => (
+        {/* WORKING MODEL DETAIL VIEW */}
+        {page === "models" && selectedModel && (
+          <div className="pt-6 pb-8">
+            <button
+              onClick={() => navigate("models")}
+              className="text-sm font-semibold text-[#C86D3B] mb-4 inline-block"
+            >
+              {t.modelsPage.backBtn}
+            </button>
+            <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 mb-5">
+              <div className="text-[11px] font-bold text-[#C86D3B] mb-1">
+                {selectedModel.tagline}
+              </div>
+              <h1 className="text-xl sm:text-2xl font-bold text-[#1E4D3B] mb-2">
+                {selectedModel.title}
+              </h1>
+              <p className="text-[13px] text-[#222826]/80 font-medium">
+                {selectedModel.atAGlance}
+              </p>
+            </div>
+
+            <div className="space-y-6">
+              {selectedModel.sections.map((sec, idx) => (
+                <div key={idx} className="space-y-3">
+                  <h2 className="text-lg font-bold text-[#1E4D3B]">
+                    {sec.heading}
+                  </h2>
+                  {sec.paragraphs.map((p, pIdx) => (
+                    <p
+                      key={pIdx}
+                      className="text-[15px] sm:text-base leading-[1.6] text-[#222826]"
+                    >
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              ))}
+
+              {/* Photo Slots */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                {selectedModel.photos.map((ph, i) => (
+                  <div
+                    key={i}
+                    className="bg-white border border-dashed border-[#D6DFD9] rounded-xl p-4 text-xs text-[#222826]/70 text-center"
+                  >
+                    {ph}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* SHG GUIDE & NON-MONEY HELP LEDGER */}
+        {page === "guide" && (
+          <div className="pt-6 pb-8 space-y-6">
+            <div>
+              <div className="inline-block bg-[#F0F4F1] border border-[#D6DFD9] text-[#C86D3B] text-[11px] font-bold px-3 py-1 rounded-full mb-3">
+                {t.guidePage.tagline}
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#1E4D3B] mb-2">
+                {t.guidePage.heading}
+              </h1>
+              <h2 className="text-lg font-bold text-[#C86D3B] mb-4">
+                {t.guidePage.storyTitle}
+              </h2>
+              <div className="space-y-4">
+                {t.guidePage.storyParagraphs.map((p, idx) => (
+                  <p
+                    key={idx}
+                    className="text-[15px] sm:text-base leading-[1.6] text-[#222826]"
+                  >
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </div>
+
+            {/* 3 Thumb Rules */}
+            <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 shadow-sm space-y-4">
+              <h3 className="text-lg font-bold text-[#1E4D3B]">
+                {t.guidePage.thumbTitle}
+              </h3>
+              {t.guidePage.thumbRules.map((r, i) => (
                 <div
                   key={i}
-                  className="bg-white border border-dashed border-[#1B4332]/40 rounded-2xl p-5"
+                  className="border-l-4 border-[#C86D3B] pl-3.5 py-0.5"
                 >
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[10px] font-bold text-[#1B4332] bg-emerald-50 px-2.5 py-1 rounded-full">
-                      {item.badge}
-                    </span>
-                    <span className="text-[11px] font-semibold text-[#C86432]">
-                      {item.status}
-                    </span>
-                  </div>
-                  <h2 className="text-base font-bold text-[#1B4332] mb-1.5">
-                    {item.title}
-                  </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
-                    {item.desc}
+                  <p className="font-bold text-[15px] text-[#1E4D3B] mb-1">
+                    {r.quote}
+                  </p>
+                  <p className="text-[15px] leading-[1.6] text-[#222826]">
+                    {r.text}
                   </p>
                 </div>
               ))}
             </div>
-          </section>
+
+            {/* Tap-to-Expand Checklist */}
+            <div className="space-y-3">
+              <h3 className="text-lg font-bold text-[#1E4D3B]">
+                {t.guidePage.checklistTitle}
+              </h3>
+              {t.guidePage.phases.map((ph, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white border border-[#D6DFD9] rounded-xl overflow-hidden shadow-sm"
+                >
+                  <button
+                    onClick={() => setOpenPhase(openPhase === idx ? -1 : idx)}
+                    className="w-full px-4 py-3.5 flex items-center justify-between text-left font-bold text-[15px] text-[#1E4D3B]"
+                  >
+                    <span>{ph.title}</span>
+                    {openPhase === idx ? (
+                      <ChevronUp size={18} />
+                    ) : (
+                      <ChevronDown size={18} />
+                    )}
+                  </button>
+                  {openPhase === idx && (
+                    <div className="px-4 pb-4 space-y-2 border-t border-[#D6DFD9]/60 pt-3">
+                      {ph.items.map((it, iIdx) => (
+                        <p
+                          key={iIdx}
+                          className="text-[15px] leading-[1.6] text-[#222826]"
+                        >
+                          ☐ {it}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
         )}
 
-        {/* PAGE 5: ABOUT RCF */}
+        {/* ABOUT US */}
         {page === "about" && (
-          <section className="pt-6 pb-8">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#1B4332] mb-3">
-              {t.about.heading}
-            </h1>
-            <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
-              <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
-                {t.about.text}
-              </p>
+          <div className="pt-6 pb-8 space-y-6">
+            <div>
+              <div className="inline-block bg-[#F0F4F1] border border-[#D6DFD9] text-[#C86D3B] text-[11px] font-bold px-3 py-1 rounded-full mb-3">
+                {t.aboutPage.badge}
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#1E4D3B] mb-4">
+                {t.aboutPage.headline}
+              </h1>
+              <h2 className="text-lg font-bold text-[#1E4D3B] mb-2">
+                {t.aboutPage.storyTitle}
+              </h2>
+              <div className="space-y-4">
+                {t.aboutPage.storyParagraphs.map((p, i) => (
+                  <p
+                    key={i}
+                    className="text-[15px] sm:text-base leading-[1.6] text-[#222826]"
+                  >
+                    {p}
+                  </p>
+                ))}
+              </div>
             </div>
-          </section>
+
+            <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 shadow-sm space-y-3">
+              <h2 className="text-lg font-bold text-[#1E4D3B]">
+                {t.aboutPage.philosophyTitle}
+              </h2>
+              {t.aboutPage.philosophyParagraphs.map((p, i) => (
+                <p
+                  key={i}
+                  className="text-[15px] sm:text-base leading-[1.6] text-[#222826]"
+                >
+                  {p}
+                </p>
+              ))}
+            </div>
+
+            <div className="bg-white border border-[#D6DFD9] rounded-xl p-4 text-[14px] leading-[1.6] text-[#222826]">
+              <strong className="text-[#1E4D3B]">
+                {t.aboutPage.atAGlanceTitle}:
+              </strong>{" "}
+              {t.aboutPage.atAGlanceText}
+            </div>
+          </div>
+        )}
+
+        {/* CONTACT */}
+        {page === "contact" && (
+          <div className="pt-6 pb-8 space-y-5">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1E4D3B]">
+              {t.contactPage.heading}
+            </h1>
+            <p className="text-[15px] sm:text-base leading-[1.6] text-[#222826]">
+              {t.contactPage.text}
+            </p>
+            <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 flex items-center gap-3">
+              <Mail className="text-[#C86D3B] shrink-0" size={20} />
+              <div className="text-[15px]">
+                <span className="font-semibold text-[#1E4D3B]">
+                  {t.contactPage.emailLabel}{" "}
+                </span>
+                <a
+                  href={`mailto:${t.contactPage.email}`}
+                  className="underline font-semibold text-[#222826]"
+                >
+                  {t.contactPage.email}
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TERMS & CONDITIONS */}
+        {page === "terms" && (
+          <div className="pt-6 pb-8 space-y-4">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1E4D3B]">
+              {t.termsPage.heading}
+            </h1>
+            <div className="bg-white border border-[#D6DFD9] rounded-xl p-5 space-y-4 shadow-sm">
+              {t.termsPage.paragraphs.map((p, i) => (
+                <p
+                  key={i}
+                  className="text-[15px] sm:text-base leading-[1.6] text-[#222826]"
+                >
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* DISCLAIMER */}
+        {page === "disclaimer" && (
+          <div className="pt-6 pb-8 space-y-4">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1E4D3B]">
+              {t.disclaimerPage.heading}
+            </h1>
+            <div className="bg-[#F0F4F1] border border-[#D6DFD9] rounded-xl p-5 space-y-4 shadow-sm">
+              {t.disclaimerPage.paragraphs.map((p, i) => (
+                <p
+                  key={i}
+                  className="text-[15px] sm:text-base leading-[1.6] text-[#222826]"
+                >
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="bg-stone-100 border-t border-stone-200 px-4 py-6 mt-auto text-center">
-        <div className="max-w-3xl mx-auto space-y-2">
-          <p className="text-xs sm:text-sm font-bold text-[#1B4332]">
-            {t.footer.ngo}
-          </p>
-          <p className="text-[11px] sm:text-xs text-stone-600 leading-relaxed">
-            {t.footer.note}
-          </p>
+      {/* Clean Footer */}
+      <footer className="bg-[#F0F4F1] border-t border-[#D6DFD9] px-4 py-5 mt-auto text-center text-xs space-y-2">
+        <div className="font-bold text-[#1E4D3B]">{t.footer.copy}</div>
+        <div className="flex flex-wrap justify-center gap-4 text-[#222826]/80 font-medium">
+          <button onClick={() => navigate("contact")} className="hover:underline">
+            {t.nav.contact}
+          </button>
+          <button onClick={() => navigate("terms")} className="hover:underline">
+            {t.nav.terms}
+          </button>
+          <button
+            onClick={() => navigate("disclaimer")}
+            className="hover:underline"
+          >
+            {t.nav.disclaimer}
+          </button>
         </div>
       </footer>
 
-      {/* Floating Bottom Bar with Active Highlight */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-[#1C1C1C] text-white rounded-full px-2 py-1.5 shadow-lg flex items-center gap-1">
+      {/* Bottom Floating Navigation Bar */}
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 bg-[#222826] text-white rounded-full px-2 py-1.5 shadow-lg flex items-center gap-1">
         <button
           onClick={() => navigate("home")}
           className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition ${
-            page === "home" ? "bg-[#C86432] text-white" : "hover:bg-white/10"
+            page === "home" ? "bg-[#C86D3B] text-white" : "hover:bg-white/10"
           }`}
         >
-          <HomeIcon size={15} />
+          <HomeIcon size={15} /> {t.bottomNav.home}
         </button>
         <button
-          onClick={() => navigate("initiatives")}
-          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition ${
-            page === "initiatives"
-              ? "bg-[#C86432] text-white"
-              : "hover:bg-white/10"
+          onClick={() => navigate("models")}
+          className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition ${
+            page === "models" ? "bg-[#C86D3B] text-white" : "hover:bg-white/10"
           }`}
         >
-          <Compass size={15} /> {t.bottomNav.explore}
+          <Compass size={15} /> {t.bottomNav.models}
         </button>
         <button
-          onClick={() => navigate("ledger")}
-          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition ${
-            page === "ledger" ? "bg-[#C86432] text-white" : "hover:bg-white/10"
+          onClick={() => navigate("guide")}
+          className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition ${
+            page === "guide" ? "bg-[#C86D3B] text-white" : "hover:bg-white/10"
           }`}
         >
-          <Rocket size={15} /> {t.bottomNav.start}
+          <BookOpen size={15} /> {t.bottomNav.guide}
         </button>
         <button
-          onClick={() => navigate("pipeline")}
-          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition ${
-            page === "pipeline"
-              ? "bg-[#C86432] text-white"
-              : "hover:bg-white/10"
+          onClick={() => navigate("about")}
+          className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition ${
+            page === "about" ? "bg-[#C86D3B] text-white" : "hover:bg-white/10"
           }`}
         >
-          <HeartHandshake size={15} /> {t.bottomNav.help}
+          <Info size={15} /> {t.bottomNav.about}
         </button>
       </div>
     </div>
